@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light" data-brand="3s">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3S Studio Brand Kit — 3Shamrocks Studio</title>
+<meta name="description" content="The identity of 3Shamrocks Studio itself: logo usage, studio palette and type, and voice. The brand for the 3S studio website.">
+<link rel="icon" href="assets/3S_logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Baloo+2:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Sora:wght@400;600;700&family=Quicksand:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="brands.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="styleguide.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top__brand"><div class="backing"><img src="assets/3shamrocks_black.png" alt="3Shamrocks Studio"></div></div>
+  <nav class="top__nav">
+    <a href="index.html">Playbook</a>
+    <a href="studio.html" class="is-active">Studio Brand</a>
+    <a href="framework.html">Framework</a>
+  </nav>
+  <div class="top__ctl">
+    <div class="seg" role="tablist" aria-label="Color mode">
+      <button id="mLight" aria-selected="true" onclick="setMode('light')">☀︎ Light</button>
+      <button id="mDark" aria-selected="false" onclick="setMode('dark')">☾ Dark</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero hero--cosmic">
+  <div class="doc hero__in">
+    <div class="hero__mark"><img src="assets/3S_logo.png" alt="3S monogram"></div>
+    <div class="eyebrow" style="color:#9ef484">Deliverable 01 · Identity</div>
+    <h1>3Shamrocks Studio brand kit</h1>
+    <p>The studio’s own identity — the face of 3Shamrocks Studio across its website, profiles and credits. Premium, crafted, a little playful: a studio that sweats the details.</p>
+  </div>
+</section>
+
+<main class="doc">
+
+  <!-- ESSENCE -->
+  <section class="sec">
+    <div class="eyebrow">Essence</div>
+    <h2>A cosmic world with a living heart</h2>
+    <p class="lead">The identity is drawn straight from the mark: a deep <strong>cosmic indigo-to-navy</strong> sky — premium, infinite, dependable — with a <strong>shamrock-green</strong> heart at its center for growth, luck and life. Every 3S product is a different star in that same sky.</p>
+    <div class="grid grid--3">
+      <div class="card"><h3 class="card__title">Premium</h3><p class="card__body">Considered, crafted, never cheap. Depth over decoration.</p></div>
+      <div class="card"><h3 class="card__title">Warm</h3><p class="card__body">Human and encouraging. On the user’s team, not above them.</p></div>
+      <div class="card"><h3 class="card__title">Precise</h3><p class="card__body">Details sweated so the product feels effortless.</p></div>
+    </div>
+  </section>
+
+  <!-- LOGO RULES -->
+  <section class="sec">
+    <div class="eyebrow">Logo</div>
+    <h2>Logo &amp; usage</h2>
+    <p class="lead">The 3Shamrocks wordmark <strong>always</strong> sits on a dark-grey backing for consistent contrast on any surface. The monogram carries its own cosmic gradient and stands alone.</p>
+    <div class="grid grid--2">
+      <div class="dd dd--do">
+        <div class="dd__tag">✓ Do — wordmark on dark-grey backing</div>
+        <div style="background:#1f2c3e;padding:var(--space-6);border-radius:var(--radius-md);display:grid;place-items:center">
+          <img src="assets/3shamrocks_black.png" alt="3Shamrocks Studio logo on dark backing" style="height:40px">
+        </div>
+      </div>
+      <div class="dd dd--dont">
+        <div class="dd__tag">✕ Don’t — never on white, photos or colour</div>
+        <div style="background:#fff;padding:var(--space-6);border-radius:var(--radius-md);display:grid;place-items:center">
+          <img src="assets/3shamrocks_black.png" alt="incorrect usage" style="height:40px;opacity:.92">
+        </div>
+      </div>
+    </div>
+    <div class="subhead">Monogram (app icon / avatar — no backing needed)</div>
+    <div class="row">
+      <img src="assets/3S_logo.png" alt="3S monogram large" style="width:96px;border-radius:22px;box-shadow:var(--shadow-md)">
+      <img src="assets/3S_logo.png" alt="3S monogram medium" style="width:56px;border-radius:14px;box-shadow:var(--shadow-sm)">
+      <img src="assets/3S_logo.png" alt="3S monogram small" style="width:32px;border-radius:9px">
+    </div>
+    <div class="subhead">Codified rules</div>
+    <div class="code"><span class="c">/* logo */</span>
+Backing      <span class="v">#1f2c3e (dark grey) — always behind the wordmark</span>
+Clear space  <span class="v">≥ half the logo height on all sides</span>
+Min height   <span class="v">24px digital — below that, use the monogram</span>
+Never        <span class="v">recolour · stretch · rotate · add effects · place on busy imagery</span>
+
+<span class="c">/* legal */</span>
+Copyright    <span class="v">© 2026 3Shamrocks Studio. All rights reserved.</span>
+Product ™    <span class="v">Trashure-Hunters™ · Shomergency™ · Milo™ · J8NIX™ · Chore Wars™</span></div>
+  </section>
+
+  <!-- PALETTE -->
+  <section class="sec">
+    <div class="eyebrow">Color</div>
+    <h2>Studio palette</h2>
+    <p class="lead">The studio’s own brand colors. (Products define their own — see the framework.)</p>
+    <div class="subhead">Cosmic indigo — primary</div>
+    <div class="ramp" id="ramp-brand"></div>
+    <div class="subhead">Navy-slate neutrals</div>
+    <div class="ramp" id="ramp-n"></div>
+    <div class="subhead">Signature gradients</div>
+    <div class="grid grid--3">
+      <div class="swatch"><div class="swatch__chip" style="background:linear-gradient(155deg,#43388b,#101729)"></div><div class="swatch__meta"><div class="swatch__name">Cosmic</div><div class="swatch__hex">indigo → navy</div></div></div>
+      <div class="swatch"><div class="swatch__chip" style="background:linear-gradient(180deg,#9ef484,#18895b)"></div><div class="swatch__meta"><div class="swatch__name">Shamrock</div><div class="swatch__hex">lime → emerald</div></div></div>
+      <div class="swatch"><div class="swatch__chip" style="background:var(--brand-gradient)"></div><div class="swatch__meta"><div class="swatch__name">Brand</div><div class="swatch__hex">indigo → green</div></div></div>
+    </div>
+  </section>
+
+  <!-- TYPE -->
+  <section class="sec">
+    <div class="eyebrow">Type</div>
+    <h2>Studio typography</h2>
+    <p class="lead"><strong>Space Grotesk</strong> for display — its geometry echoes the logotype — and <strong>Inter</strong> for everything else. <strong>Heebo</strong> covers Hebrew.</p>
+    <div class="type-row"><div class="type-row__k">Display</div><div style="font-family:var(--font-display);font-size:var(--text-5xl);font-weight:700;letter-spacing:-.02em">3Shamrocks Studio</div></div>
+    <div class="type-row"><div class="type-row__k">Heading</div><div style="font-family:var(--font-display);font-size:var(--text-2xl);font-weight:600">Crafted, cohesive, premium</div></div>
+    <div class="type-row"><div class="type-row__k">Body / Inter</div><div style="font-size:var(--text-base)">The quick brown fox jumps over the lazy dog — legible UI copy at any size.</div></div>
+    <div class="type-row"><div class="type-row__k">Hebrew</div><div style="font-family:var(--font-hebrew);font-size:var(--text-xl)" dir="rtl">סטודיו שלושה תלתנים — מלאכת מחשבת</div></div>
+  </section>
+
+  <!-- VOICE -->
+  <section class="sec">
+    <div class="eyebrow">Voice</div>
+    <h2>How the studio speaks</h2>
+    <p class="lead">Clear over clever. Human, not robotic. Encouraging and tight — short sentences, active voice, no filler.</p>
+    <div class="grid grid--2">
+      <div class="dd dd--do"><div class="dd__tag">✓ Do</div><ul>
+        <li>“Nothing here yet — let’s fix that.”</li>
+        <li>Celebrate wins. Soften errors.</li>
+        <li>Speak as a teammate, not an authority.</li>
+      </ul></div>
+      <div class="dd dd--dont"><div class="dd__tag">✕ Don’t</div><ul>
+        <li>“No records found. Error 0x04.”</li>
+        <li>Corporate filler or hype.</li>
+        <li>Jargon the user didn’t ask for.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <footer class="foot">3S Studio Brand Kit · v1.0 — © 2026 3Shamrocks Studio. All rights reserved.</footer>
+</main>
+
+<script src="app.js"></script>
+<script>
+  buildRamp("ramp-brand", "brand", ["50","100","200","300","400","500","600","700","800","900","950"]);
+  buildRamp("ramp-n", "n", ["0","50","100","200","300","400","500","600","700","800","900"]);
+</script>
+</body>
+</html>

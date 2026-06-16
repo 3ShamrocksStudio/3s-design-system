@@ -1,199 +1,177 @@
-# 3Shamrocks Studio — Brand Book
+# 3Shamrocks Studio — Brand Book & Framework
 
-> The written guidelines that sit alongside the code. The system **is** the
-> tokens and components; this book explains the *why* and the *rules* so every
-> 3S product looks like it came from the same world-class studio.
+> **Not one look forced on every product — a method.**
+> The studio builds a distinct brand for each product, then generates that
+> product's UI, layout and website *from* its brand. This book documents the two
+> halves that make that repeatable: the **studio's own identity**, and the
+> **brand→product framework** every product is built on.
 
 **Version 1.0 · © 2026 3Shamrocks Studio. All rights reserved.**
 
----
-
-## 1. Brand essence
-
-3Shamrocks Studio builds focused, premium products — games, utilities, and
-tools — that feel handcrafted yet cohesive. The identity is drawn directly from
-the logo: a **cosmic indigo-to-navy world** (the icon background) with a living
-**shamrock-green mark** at its heart.
-
-- **Cosmic navy** = the studio. Deep, premium, infinite, dependable.
-- **Shamrock green** = the spark. Growth, luck, life, momentum.
-
-Every product is a different star in the same indigo sky. It keeps the studio's
-structure — neutrals, type, spacing, components — and expresses its own
-personality through **one accent color**.
-
-### Personality
-Premium but warm. Confident, never corporate. Precise, a little playful. We
-sweat the details so the product feels effortless.
-
-### Voice
-- **Clear over clever.** Say the thing. Then, if there's room, make it sing.
-- **Human, not robotic.** "Nothing here yet — let's fix that" beats "No records found."
-- **Encouraging.** We're on the user's team. Celebrate wins (`+120 XP`), soften errors.
-- **Tight.** Short sentences. Active voice. No filler, no jargon.
+Live: the [Playbook](index.html) · the [Studio Brand Kit](studio.html) · the [Framework](framework.html).
 
 ---
 
-## 2. Color
+## Part 0 — The model
 
-### The system in one breath
-A **navy-tinted neutral ramp** grounds everything. **Cosmic indigo** is the
-primary brand color; **shamrock green** is the signature. Four **distinct
-semantic hues** carry meaning and never overlap. Each product swaps only its
-**accent** ramp.
+A 3Shamrocks product is its **own world**. Trashure-Hunters looks nothing like
+Shomergency, which looks nothing like Milo or J8NIX — different color, type,
+corners and motion. What they share is *underneath*: the same engineering
+standard, the same component patterns, the same accessibility baseline. That
+shared substrate is why they all feel like the work of one studio without
+looking the same.
 
-### Core palette
+So this repo is two things:
 
-| Role | Token | Light value | Meaning / psychology |
-|------|-------|-------------|----------------------|
-| Primary brand | `--indigo-500` | `#5f4fcc` | Premium, trust, the "cosmic" world |
-| Signature | `--shamrock-400` | `#52cc7a` | Growth, life, luck, momentum |
-| Neutrals | `--slate-0…1000` | `#fff → #0a0f1c` | Navy-tinted greys for cohesion |
-| Success | `--green-500` | `#16a34a` | Growth, completion, "go" |
-| Warning | `--amber-500` | `#f59e0b` | Caution, attention — without alarm |
-| Danger | `--red-500` | `#e5484d` | Stop, destructive, error |
-| Info | `--blue-500` | `#3b82f6` | Neutral information, links, in-progress |
+1. **The 3S Studio Brand Kit** — the identity of 3Shamrocks Studio itself (for
+   the studio website, profiles, credits). It is *also* one example brand built
+   on the framework.
+2. **The Brand → Product Framework** — the themeable token architecture and the
+   documented process for spinning up a new product brand and generating its UI
+   and site from it.
 
-**Rule — distinct states, distinct colors.** Success, warning, danger and info
-each own a different hue. Never reuse one state's color for another state.
-
-### Semantic tokens (use these in product code)
-Never hard-code hex. Build on meaning-based tokens so light/dark and theming
-"just work":
-
-`--bg`, `--bg-subtle`, `--surface`, `--surface-raised`, `--surface-sunken`,
-`--overlay`, `--text`, `--text-secondary`, `--text-muted`, `--border`,
-`--border-strong`, `--field-bg`, `--accent-500`, `--accent-gradient`, plus
-`--success / --warning / --danger / --info` and their `-bg` / `-fg` pairs.
-
-### Gradients
-- `--grad-cosmic` — indigo → navy. The brand "sky." Heroes, splash, app icons.
-- `--grad-shamrock` — lime → emerald. The mark. Use sparingly, as a jewel.
-- `--grad-brand` — indigo → green. Energetic CTAs, marketing moments.
-
-### Color usage do's & don'ts
-- ✅ Use neutrals for 90% of any screen; accent for the 10% that should be tapped.
-- ✅ Keep one accent hue per surface.
-- ❌ Don't tint large areas with a semantic color (a whole red panel reads as "everything's broken").
-- ❌ Don't mix two product accents in one UI.
+There is **no studio-wide palette imposed on products.** The only things shared
+across all products are: the token *architecture*, the component *patterns*, the
+*accessibility* baseline, and the *logo + legal* rules.
 
 ---
 
-## 3. Per-product accent themes
+## Part 1 — 3S Studio Brand Kit (the studio's own identity)
 
-Each product applies `data-theme="…"` on its root. It inherits **everything**
-and overrides **only** the `--accent-*` ramp + `--accent-gradient`.
+### Essence
+A **cosmic indigo-to-navy** world — premium, infinite, dependable — with a
+**shamrock-green** heart for growth, luck and life. Every product is a different
+star in that same sky.
 
-| Product | `data-theme` | Accent | Why this color |
-|---------|--------------|--------|----------------|
-| **3S House** | `3s` | Cosmic indigo `#5f4fcc` | The studio default — indigo + green DNA |
-| **Trashure-Hunters™** | `th` | Treasure orange `#f97316` | Playful, adventurous, high-energy treasure hunt |
-| **Shomergency™** | `shomer` | Signal gold `#d4af37` | Trusted, alert, civic & dependable (navy + gold) |
-| **Tend™** | `tend` | Warm clay `#c5765a` + sage | Soft, caring, calm, human |
-| **J8NIX™** | `j8nix` | Premium gold `#e6b33a` | Bold, high-stakes, premium on cosmic navy |
+### Personality & voice
+Premium but warm. Confident, never corporate. Precise and a little playful.
+- **Clear over clever.** Say the thing, then make it sing.
+- **Human, not robotic.** "Nothing here yet — let's fix that," not "No records found."
+- **Encouraging.** On the user's team. Celebrate wins, soften errors.
+- **Tight.** Short sentences, active voice, no filler.
 
-```html
-<!-- The product wraps its app; the whole system retheme is one attribute. -->
-<html data-theme="th" data-mode="dark"> … </html>
+### Studio palette
+| Role | Value |
+|------|-------|
+| Primary — cosmic indigo | `#5f4fcc` (ramp `--brand-50…950`) |
+| Signature — shamrock green | `#52cc7a` |
+| Neutrals — navy-slate | `#fff → #0d111a` |
+| Gradients | Cosmic (indigo→navy), Shamrock (lime→emerald), Brand (indigo→green) |
+
+### Studio type
+**Space Grotesk** (display — echoes the logotype) · **Inter** (UI/body) ·
+**Heebo** (Hebrew) · **JetBrains Mono** (code).
+
+> The studio palette and type are *the studio's brand*. Products do **not**
+> inherit them — they define their own (see Part 2).
+
+---
+
+## Part 2 — The Brand → Product Framework
+
+### The architecture (4 layers)
+
+| Layer | Scope | Contents |
+|-------|-------|----------|
+| **0 Primitives** | Shared | Spacing ramp, type-size scale, breakpoints, elevation formula, motion curves |
+| **1 Brand** | **Per product** | Brand color ramp, neutral tint, fonts, radius personality, motion feel |
+| **2 Semantic** | Shared, computed | `--bg`, `--surface`, `--text`, `--accent`, `--border`… for light & dark |
+| **3 Components** | Shared patterns | Buttons, cards, forms, nav, modals… consume only Layer 0 + 2 |
+
+Only **Layer 1** changes per product. Everything else is identical code —
+different *output* because Layer 1 feeds it different values.
+
+### A product brand is one block
+
+```css
+[data-brand="yourproduct"] {
+  /* type */
+  --font-display: "Your Display", sans-serif;
+  --font-body:    "Your Body", sans-serif;
+  --display-weight: 700;
+
+  /* hero hue — brand ramp 50→950 + optional signature */
+  --brand-500: #ef8f12;            /* …plus 50–950 */
+  --signature-500: #14b8a6;
+  --brand-gradient: linear-gradient(120deg, …);
+  --brand-contrast: #3a2208;       /* text on the brand colour */
+
+  /* neutral world — ONE knob tints every grey */
+  --tint: #0e6b6b;  --tint-amt: 11%;
+
+  /* feel */
+  --radius-unit: 17px;             /* sharp≈4 · round≈22 */
+  --dur-scale:   1.1;              /* <1 snappy · >1 soft */
+}
 ```
 
-To add a new product: copy one `[data-theme]` block in `tokens.css`, set its
-seven `--accent-*` values + gradient, and ship. Nothing else changes.
+From those knobs the framework derives the **full neutral ramp** (via
+`color-mix` from `--tint`), **all radii** (from `--radius-unit`), **all
+durations** (from `--dur-scale`), **shadows**, **semantic light/dark colors**,
+and therefore **every component's appearance**. That is the entire contract.
+
+### Example product worlds (shipped in `brands.css`)
+
+| Product | Type | Corners / Motion | Color world |
+|---------|------|------------------|-------------|
+| **3S Studio** | Space Grotesk · Inter | medium · precise | cosmic indigo + green |
+| **Trashure-Hunters™** | Baloo 2 · Nunito | round · bouncy | treasure gold + tropical teal, sandy neutrals |
+| **Shomergency™** | Sora · Inter · Heebo | sharp · crisp | authority navy + signal gold, cool steel |
+| **Milo™** | Quicksand · Nunito | pillowy · gentle | warm peach + sage, cream neutrals |
+| **J8NIX™** | Oswald · Inter | razor · snappy | electric gold + crimson, charcoal |
+
+These are deliberately different worlds — proof the framework produces variety,
+not uniformity.
+
+### Spin up a new product brand
+1. **Define the brand** — audience, feeling, world; choose hue, type pairing, corner + motion feel.
+2. **Author the Layer-1 block** — copy the knobs, set values, add `data-brand="x"` to the app root.
+3. **Assemble the UI** — build screens from shared component patterns; they inherit the brand automatically.
+4. **Generate the site** — same tokens drive the marketing site; product and site match by construction.
+5. **Verify & ship** — clear the accessibility baseline; place logo on dark backing; add the copyright line.
 
 ---
 
-## 4. Typography
+## Part 3 — Shared rules (every product, every brand)
 
-| Use | Family | Notes |
-|-----|--------|-------|
-| Display / headings | **Space Grotesk** | Geometric, echoes the 3S logotype |
-| UI & body | **Inter** | The clarity workhorse for product UI |
-| Hebrew + Latin | **Heebo** | Full Hebrew coverage, pairs with Inter |
-| Code / tokens | **JetBrains Mono** | Monospace for values & code |
+### Accessibility — WCAG AA
+- **Contrast:** body ≥ 4.5:1, large text & UI ≥ 3:1. Ramps built so `-600/-700` (light) / `-300/-400` (dark) meet AA.
+- **Focus:** visible `--focus-ring` on every interactive element; never removed.
+- **Targets:** ≥ 44×44px.
+- **Beyond color:** status pairs color + dot + label; errors pair red + text; honor `prefers-reduced-motion`.
+- **Semantics:** real elements (`button`, `label`, `nav`), `aria-*` for state.
 
-- **Scale:** 1.250 (major third), 16px base. `--text-xs … --text-6xl`.
-- **Weights:** 400 / 500 / 600 / 700 only. Display headings at 600–700.
-- **Line height:** `--leading-tight` for headings, `--leading-normal` (1.55) for body.
-- **Hebrew / RTL:** set `dir="rtl"` and `font-family: var(--font-hebrew)`. The
-  spacing, color and component system is direction-agnostic.
+### Distinct status colors
+Success / warning / danger / info each own a different hue. **Never** reuse one
+state's color for another, in any brand.
 
----
+### Logo
+1. The 3Shamrocks **wordmark always sits on a dark-grey backing** (`#1f2c3e`). Never on white, photos, or a brand color.
+2. Clear space ≥ half the logo height. Minimum height 24px; below that, use the monogram.
+3. The **monogram** carries its own cosmic gradient — app icons, favicons, avatars; no backing needed.
+4. Never recolor, stretch, rotate, or add effects.
 
-## 5. Spacing, radii, elevation & motion
-
-- **Spacing:** 4px base ramp (`--space-1 … --space-10`). Compose layouts from
-  the ramp only — no magic numbers.
-- **Radii:** `xs 4 · sm 8 · md 12 · lg 16 · xl 24 · 2xl 32 · full`. Buttons/inputs
-  use `sm`; cards `lg`; sheets/modals `xl`.
-- **Elevation:** five shadow steps tuned for navy surfaces (`--shadow-xs … xl`).
-  Higher elevation = more important / more transient (toasts, modals).
-- **Motion:** `--ease-standard` for most, `--ease-spring` for playful affordances
-  (switches, chips). Durations `fast 120 · base 200 · slow 320`. Always honor
-  `prefers-reduced-motion`.
+### Legal
+- Copyright, verbatim: **© 2026 3Shamrocks Studio. All rights reserved.**
+- Product names take **™** on first/prominent use: Trashure-Hunters™ · Shomergency™ · Milo™ · J8NIX™ · Chore Wars™.
 
 ---
 
-## 6. Logo & branding rules
-
-1. **Dark-grey backing, always.** The 3Shamrocks logo PNG sits on
-   `--slate-800` (`#1f2c3e`). Never on plain white, photos, or accent colors.
-2. **Clear space** around the logo ≥ half the logo's height.
-3. **Minimum height** 24px (digital). Below that, use the `ƎS` monogram icon.
-4. **The monogram** (`3S_logo.png`) is for app icons, favicons, avatars — it
-   already carries the cosmic gradient and needs no backing.
-5. **Don't** recolor, stretch, rotate, add shadows to, or crop the logo.
-6. **Product names** take a trademark mark on first/prominent use:
-   `Trashure-Hunters™`, `Shomergency™`, `Tend™`, `J8NIX™`, `Chore Wars™`.
-7. **Copyright line**, verbatim:
-   > © 2026 3Shamrocks Studio. All rights reserved.
-
----
-
-## 7. Accessibility (WCAG AA)
-
-- **Contrast:** body text ≥ 4.5:1, large text & UI components ≥ 3:1. The neutral
-  and accent ramps are built so `-600/-700` on light and `-300/-400` on dark
-  meet AA. Verify any custom pairing.
-- **Focus:** every interactive element shows a visible `--focus-ring`. Never
-  remove focus styles.
-- **Targets:** interactive controls ≥ 44×44px (buttons, inputs, tabs ship at 44).
-- **Color is never the only signal:** status chips pair color with a dot + label;
-  errors pair red with text.
-- **Motion:** respect `prefers-reduced-motion`; nothing critical depends on animation.
-- **Semantics:** use real elements (`button`, `label`, `nav`), `aria-*` for state.
-
----
-
-## 8. Do's & don'ts (quick reference)
+## Do's & don'ts
 
 **Do**
-- Build product UI from tokens + components — never hard-coded hex.
-- Keep one accent per product; inherit everything else.
-- Use the right semantic color for the right state.
-- Ship light **and** dark; both are first-class.
+- Give each product its own brand world (Layer 1); inherit the architecture beneath it.
+- Build product UI from tokens + shared components — never hard-coded hex.
+- Keep the studio's identity for the *studio*, not as a product default.
+- Ship light **and** dark.
 
 **Don't**
-- Invent bespoke component styles per product.
+- Force the studio's indigo/green onto every product.
 - Reuse one status color for two states.
-- Place the logo without its dark backing.
-- Mix more than one accent hue in a single UI.
+- Place the logo without its dark-grey backing.
+- Rewrite component CSS per product — re-theme via Layer 1 instead.
 
 ---
 
-## 9. How a product adopts the system
-
-```html
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="components.css">
-<html data-theme="shomer" data-mode="dark">
-  <button class="btn">Inherits Shomer gold, dark mode, AA contrast</button>
-</html>
-```
-
-That's the whole contract. Two stylesheets, one `data-theme`, one `data-mode`.
-The product gets the studio's look for free — and the studio stays cohesive.
-
----
-
-*This brand book is versioned alongside the code in `3s-design-system`. When the
-system evolves, this document and the live style guide evolve with it.*
+*Versioned in `3s-design-system`. The system, this book, and the live playbook
+evolve together.*

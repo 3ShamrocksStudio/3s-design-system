@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light" data-brand="3s">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand → Product Framework — 3Shamrocks Studio</title>
+<meta name="description" content="The reusable, theme-able token architecture and process. The shared component patterns, accessibility baseline, brand knobs, and a recipe for spinning up a new product brand.">
+<link rel="icon" href="assets/3S_logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Baloo+2:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Sora:wght@400;600;700&family=Quicksand:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="brands.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="styleguide.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top__brand"><div class="backing"><img src="assets/3shamrocks_black.png" alt="3Shamrocks Studio"></div></div>
+  <nav class="top__nav">
+    <a href="index.html">Playbook</a>
+    <a href="studio.html">Studio Brand</a>
+    <a href="framework.html" class="is-active">Framework</a>
+  </nav>
+  <div class="top__ctl">
+    <div class="seg" role="tablist" aria-label="Color mode">
+      <button id="mLight" aria-selected="true" onclick="setMode('light')">☀︎ Light</button>
+      <button id="mDark" aria-selected="false" onclick="setMode('dark')">☾ Dark</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="doc hero__in">
+    <div class="eyebrow" style="color:var(--accent)">Deliverable 02 · Method</div>
+    <h1>The Brand → Product framework</h1>
+    <p>A themeable token architecture and a repeatable process. Define a brand once; the components, screens and website generate from it. This page is the reference — and a live playground where one click re-themes every component below.</p>
+  </div>
+</section>
+
+<main class="doc">
+
+  <!-- LIVE PLAYGROUND -->
+  <section class="sec">
+    <div class="eyebrow">Live playground</div>
+    <h2>Re-theme everything, instantly</h2>
+    <p class="lead">Pick a brand. The whole component set below re-skins — color, type, corner radius and motion all follow Layer 1. This is the framework working in real time. Current brand: <strong id="brandName">3S Studio</strong>.</p>
+    <div class="row" style="margin-bottom:var(--space-5)">
+      <span class="cap" style="margin:0">brand:</span>
+      <div class="bdots" role="group" aria-label="Brand">
+        <button class="bdot" aria-pressed="true"  title="3S Studio"        onclick="setBrand('3s',this)"       style="background:#5f4fcc"></button>
+        <button class="bdot" aria-pressed="false" title="Trashure-Hunters" onclick="setBrand('trashure',this)" style="background:#ef8f12"></button>
+        <button class="bdot" aria-pressed="false" title="Shomergency"      onclick="setBrand('shomer',this)"   style="background:#2350a8"></button>
+        <button class="bdot" aria-pressed="false" title="Milo"             onclick="setBrand('milo',this)"     style="background:#ef6440"></button>
+        <button class="bdot" aria-pressed="false" title="J8NIX"            onclick="setBrand('j8nix',this)"    style="background:#d4920f"></button>
+      </div>
+    </div>
+
+    <div class="demo" id="playground" data-brand="3s">
+      <div class="grid grid--2" style="align-items:start">
+        <div class="stack">
+          <div class="subhead" style="margin-top:0">Buttons</div>
+          <div class="row">
+            <button class="btn">Primary</button>
+            <button class="btn btn--secondary">Secondary</button>
+            <button class="btn btn--ghost">Ghost</button>
+            <button class="btn btn--accent-fill">Get started →</button>
+          </div>
+          <div class="subhead">Inputs</div>
+          <div class="field"><label class="label">Email</label><input class="input" placeholder="you@example.com"></div>
+          <div class="row"><label class="switch"><input type="checkbox" checked><span class="switch__track"></span></label>
+            <span style="font-size:var(--text-sm);color:var(--text-secondary)">Notifications</span>
+            <span class="chip chip--selected">All</span><span class="chip">Active</span></div>
+          <div class="subhead">Status — distinct per state</div>
+          <div class="row">
+            <span class="badge badge--success"><span class="dot"></span>Active</span>
+            <span class="badge badge--warning"><span class="dot"></span>Pending</span>
+            <span class="badge badge--danger"><span class="dot"></span>Overdue</span>
+            <span class="badge badge--info"><span class="dot"></span>In progress</span>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="subhead" style="margin-top:0">Card</div>
+          <article class="card card--interactive">
+            <div class="card__media"></div>
+            <h3 class="card__title">A themed card</h3>
+            <p class="card__body">Its typeface, corners, color and shadow all come from the active brand.</p>
+            <button class="btn btn--sm" style="margin-top:var(--space-2)">Open</button>
+          </article>
+          <div class="subhead">List + progress</div>
+          <div class="list">
+            <div class="list-row"><div class="avatar avatar--sm">A</div><div class="list-row__main"><div class="list-row__title">Aria</div><div class="list-row__sub">3 quests done</div></div><span class="badge badge--success">+120</span></div>
+            <div class="list-row"><div class="avatar avatar--sm">B</div><div class="list-row__main"><div class="list-row__title">Ben</div><div class="list-row__sub">Pending review</div></div><span class="badge badge--warning">Soon</span></div>
+          </div>
+          <div class="progress"><div class="progress__bar" style="width:70%"></div></div>
+          <div class="toast toast--info"><div class="toast__icon">i</div><div><p class="toast__title">Heads up</p><p class="toast__msg">This toast is themed too.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section class="sec">
+    <div class="eyebrow">Architecture</div>
+    <h2>The layers</h2>
+    <div class="layers">
+      <div class="layer"><div class="layer__no">Layer 0<b>Primitives</b></div><div class="layer__txt"><strong>Shared.</strong> <code>--space-*</code>, <code>--text-*</code> sizes, breakpoints, elevation formula, motion curves.</div></div>
+      <div class="layer layer--brand"><div class="layer__no">Layer 1<b>Brand</b></div><div class="layer__txt"><strong>Per product.</strong> The knobs (below). Set them and everything downstream re-generates.</div></div>
+      <div class="layer"><div class="layer__no">Layer 2<b>Semantic</b></div><div class="layer__txt"><strong>Shared, computed.</strong> <code>--bg · --surface · --text · --accent · --border</code> for light &amp; dark.</div></div>
+      <div class="layer"><div class="layer__no">Layer 3<b>Components</b></div><div class="layer__txt"><strong>Shared patterns.</strong> Consume only Layer 0 + 2. Never hard-code values.</div></div>
+    </div>
+  </section>
+
+  <!-- THE KNOBS -->
+  <section class="sec">
+    <div class="eyebrow">Reference</div>
+    <h2>The brand knobs (Layer 1)</h2>
+    <p class="lead">A complete product brand is this one block. Copy it, rename the selector, tune the values.</p>
+    <div class="code"><span class="c">/* one product = one block. nothing else changes. */</span>
+[data-brand=<span class="v">"yourproduct"</span>] {
+  <span class="c">/* type — personality of the words */</span>
+  --font-display: <span class="v">"Your Display", sans-serif</span>;
+  --font-body:    <span class="v">"Your Body", sans-serif</span>;
+  --display-weight: <span class="v">700</span>;
+
+  <span class="c">/* hero hue — the brand color ramp 50→950 */</span>
+  --brand-500: <span class="v">#ef8f12</span>;  <span class="c">/* …plus 50–950 */</span>
+  --signature-500: <span class="v">#14b8a6</span>;  <span class="c">/* optional 2nd colour */</span>
+  --brand-gradient: <span class="v">linear-gradient(120deg, …)</span>;
+  --brand-contrast: <span class="v">#3a2208</span>;  <span class="c">/* text on the brand colour */</span>
+
+  <span class="c">/* neutral world — ONE knob tints every grey */</span>
+  --tint: <span class="v">#0e6b6b</span>;  --tint-amt: <span class="v">11%</span>;
+
+  <span class="c">/* feel — corners & motion */</span>
+  --radius-unit: <span class="v">17px</span>;   <span class="c">/* sharp≈4 · round≈22 */</span>
+  --dur-scale:   <span class="v">1.1</span>;    <span class="c">/* &lt;1 snappy · &gt;1 soft */</span>
+}</div>
+    <p class="cap">Every other token — neutrals, radii, durations, shadows, semantic colors, all component looks — derives from these. That’s the whole contract.</p>
+  </section>
+
+  <!-- EXAMPLE WORLDS -->
+  <section class="sec">
+    <div class="eyebrow">Examples</div>
+    <h2>Four product worlds, defined</h2>
+    <div class="grid grid--2">
+      <div class="card" data-brand="trashure"><div class="row" style="margin-bottom:var(--space-2)"><span class="world__dot"></span><strong style="font-family:var(--font-display)">Trashure-Hunters™</strong></div><p class="card__body">Playful undersea treasure hunt. Baloo 2 + Nunito, round corners, bouncy motion, treasure-gold + tropical-teal on sandy neutrals.</p></div>
+      <div class="card" data-brand="shomer"><div class="row" style="margin-bottom:var(--space-2)"><span class="world__dot"></span><strong style="font-family:var(--font-display)">Shomergency™</strong></div><p class="card__body">Civic guardian. Sora + Inter (Heebo for Hebrew), sharp corners, crisp motion, authority-navy + signal-gold on cool steel.</p></div>
+      <div class="card" data-brand="milo"><div class="row" style="margin-bottom:var(--space-2)"><span class="world__dot"></span><strong style="font-family:var(--font-display)">Milo™</strong></div><p class="card__body">Soft companion for kids. Quicksand + Nunito, pillowy corners, gentle motion, warm peach + sage on cream.</p></div>
+      <div class="card" data-brand="j8nix"><div class="row" style="margin-bottom:var(--space-2)"><span class="world__dot"></span><strong style="font-family:var(--font-display)">J8NIX™</strong></div><p class="card__body">Premium, high-stakes. Oswald + Inter, razor-sharp corners, snappy motion, electric gold + crimson on charcoal.</p></div>
+    </div>
+  </section>
+
+  <!-- ACCESSIBILITY -->
+  <section class="sec">
+    <div class="eyebrow">Baseline</div>
+    <h2>Accessibility — WCAG AA, always</h2>
+    <p class="lead">The baseline is shared and non-negotiable; every brand must clear it.</p>
+    <div class="grid grid--2">
+      <div class="card"><h4>Contrast</h4><p class="card__body">Body text ≥ 4.5:1, large text &amp; UI ≥ 3:1. Brand ramps are built so <code>-600/-700</code> (light) and <code>-300/-400</code> (dark) hit AA.</p></div>
+      <div class="card"><h4>Focus</h4><p class="card__body">Every interactive element shows a visible <code>--focus-ring</code>. Never removed.</p></div>
+      <div class="card"><h4>Targets</h4><p class="card__body">Controls ≥ 44×44px. Buttons, inputs and tabs ship at 44.</p></div>
+      <div class="card"><h4>Beyond color</h4><p class="card__body">Status pairs color with a dot + label; errors pair red with text. <code>prefers-reduced-motion</code> respected.</p></div>
+    </div>
+  </section>
+
+  <!-- LOGO + LEGAL (shared) -->
+  <section class="sec">
+    <div class="eyebrow">Shared rules</div>
+    <h2>Logo &amp; legal — across every product</h2>
+    <p class="lead">Regardless of brand world, two rules never change.</p>
+    <div class="grid grid--2">
+      <div class="card"><h4>Logo on dark-grey backing</h4><div style="background:#1f2c3e;padding:var(--space-5);border-radius:var(--radius-md);display:grid;place-items:center;margin-top:var(--space-3)"><img src="assets/3shamrocks_black.png" alt="logo on dark backing" style="height:34px"></div></div>
+      <div class="card"><h4>Copyright &amp; trademark</h4><div class="code" style="margin-top:var(--space-3)">© 2026 3Shamrocks Studio. All rights reserved.
+Product names take ™ on prominent use.</div></div>
+    </div>
+  </section>
+
+  <!-- SPIN UP -->
+  <section class="sec">
+    <div class="eyebrow">Process</div>
+    <h2>Spin up a new product brand</h2>
+    <div class="steps">
+      <div class="step"><div><h4>Define the brand</h4><p>Write the one-liner: who it’s for, the feeling, the world. Choose a hero hue, a display + body pairing, a corner feel and a motion feel that express it.</p></div></div>
+      <div class="step"><div><h4>Author the Layer-1 block</h4><p>Copy the knobs block above into <code>brands.css</code> (or the product repo). Set the brand ramp, <code>--tint</code>, fonts, <code>--radius-unit</code>, <code>--dur-scale</code>. Add <code>data-brand="x"</code> to the app root.</p></div></div>
+      <div class="step"><div><h4>Assemble the UI</h4><p>Build screens from the shared component patterns. They inherit the brand automatically — no per-product CSS rewrites.</p></div></div>
+      <div class="step"><div><h4>Generate the marketing site</h4><p>The same tokens drive the website, so product and site are visually identical by construction.</p></div></div>
+      <div class="step"><div><h4>Verify &amp; ship</h4><p>Run the accessibility baseline: contrast, focus, target sizes, reduced-motion. Place the logo on its dark backing, add the copyright line, ship.</p></div></div>
+    </div>
+  </section>
+
+  <footer class="foot">Brand → Product Framework · v1.0 — © 2026 3Shamrocks Studio. All rights reserved.</footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

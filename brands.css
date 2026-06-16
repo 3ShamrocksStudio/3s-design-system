@@ -1,0 +1,127 @@
+/* ============================================================================
+   BRAND WORLDS  —  example Layer-1 definitions
+   ----------------------------------------------------------------------------
+   Each block is ONE product's whole brand. Setting these knobs re-generates the
+   neutrals, radii, motion, type and colour of every component — so products
+   look like genuinely different worlds, all built on the same architecture.
+
+   This file is illustrative. A real product ships only its own block (plus the
+   shared tokens.css + components.css). To spin up a new brand, copy any block,
+   rename the data-brand, and tune the knobs. Nothing else changes.
+
+   Apply with  data-brand="trashure | shomer | milo | j8nix"  on the root.
+   (No data-brand = the 3S house brand defined in tokens.css.)
+   ============================================================================ */
+
+/* — 3S HOUSE (explicit alias of the :root defaults) ----------------------- */
+[data-brand="3s"] { /* inherits tokens.css :root — listed for completeness */ }
+
+/* ============================================================================
+   TRASHURE-HUNTERS™  —  playful undersea treasure hunt
+   World: warm sandy light / deep-ocean dark · rounded & bouncy · gold + teal
+   ============================================================================ */
+[data-brand="trashure"] {
+  --font-display: "Baloo 2", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: 0;
+
+  /* hero hue: treasure gold */
+  --brand-50:#fff5e0; --brand-100:#ffe7b3; --brand-200:#ffd479; --brand-300:#ffc14d;
+  --brand-400:#f7a92b; --brand-500:#ef8f12; --brand-600:#d4730a; --brand-700:#a8540a;
+  --brand-800:#7a3d0c; --brand-900:#52290a; --brand-950:#341a07;
+  /* signature: tropical teal */
+  --signature-400:#2dd4bf; --signature-500:#14b8a6; --signature-600:#0d9488;
+  --brand-gradient: linear-gradient(120deg,#ffc14d 0%,#ef8f12 45%,#0d9488 100%);
+  --brand-contrast:#3a2208;
+
+  --tint:#0e6b6b; --tint-amt:11%;       /* sandy-teal neutrals */
+  --radius-unit:17px;                    /* round, friendly */
+  --ease-spring: cubic-bezier(.34,1.7,.5,1);
+  --dur-scale:1.1;                       /* a touch bouncier */
+  --shadow-color: 23 56 56;
+}
+[data-brand="trashure"][data-mode="dark"],
+[data-brand="trashure"] [data-mode="dark"] { --tint:#0a4f57; --tint-amt:18%; }
+
+/* ============================================================================
+   SHOMERGENCY™  —  civic safety & guardian
+   World: cool authoritative navy · sharp & crisp · signal gold on navy · Hebrew-ready
+   ============================================================================ */
+[data-brand="shomer"] {
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-hebrew: "Heebo", "Inter", sans-serif;
+  --display-weight: 700;
+  --display-tracking: -.01em;
+
+  /* hero hue: authority navy-blue */
+  --brand-50:#e9eefb; --brand-100:#cfdaf5; --brand-200:#a3bce9; --brand-300:#6e92d8;
+  --brand-400:#3f6ac4; --brand-500:#2350a8; --brand-600:#1b3f87; --brand-700:#16336b;
+  --brand-800:#122850; --brand-900:#0e1d3a; --brand-950:#091227;
+  /* signature: signal gold */
+  --signature-400:#f5cb45; --signature-500:#e0a82e; --signature-600:#b9871f;
+  --brand-gradient: linear-gradient(120deg,#2350a8 0%,#16336b 60%,#e0a82e 130%);
+  --brand-contrast:#ffffff;
+
+  --tint:#1b2b4a; --tint-amt:10%;        /* cool steel neutrals */
+  --radius-unit:6px;                     /* sharp, official */
+  --dur-scale:.8;                        /* crisp, fast */
+  --shadow-color: 9 18 39;
+  /* civic semantic emphasis: danger reads as true alert red */
+  --danger:#dc2626; --danger-fg:#b91c1c;
+}
+
+/* ============================================================================
+   MILO  —  soft, warm companion for kids
+   World: warm cream / cocoa dark · pillowy round · peach + sage · gentle motion
+   ============================================================================ */
+[data-brand="milo"] {
+  --font-display: "Quicksand", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+  --display-weight: 600;
+  --display-tracking: 0;
+
+  /* hero hue: warm peach-coral */
+  --brand-50:#fff1ec; --brand-100:#ffded3; --brand-200:#ffc1ad; --brand-300:#ff9e80;
+  --brand-400:#fa7f5c; --brand-500:#ef6440; --brand-600:#d44b2c; --brand-700:#ad3a23;
+  --brand-800:#83301f; --brand-900:#5c241a; --brand-950:#3a160f;
+  /* signature: soft sage */
+  --signature-400:#9ecf9e; --signature-500:#7bb37b; --signature-600:#5c925c;
+  --brand-gradient: linear-gradient(120deg,#ff9e80 0%,#ef6440 50%,#7bb37b 120%);
+  --brand-contrast:#ffffff;
+
+  --tint:#b06a4a; --tint-amt:8%;         /* warm cream neutrals */
+  --radius-unit:22px;                    /* pillowy, soft */
+  --ease-spring: cubic-bezier(.34,1.5,.5,1.05);
+  --dur-scale:1.25;                      /* gentle, slow */
+  --shadow-color: 92 36 26;
+}
+[data-brand="milo"][data-mode="dark"] { --tint:#7a4632; --tint-amt:14%; }
+
+/* ============================================================================
+   J8NIX™  —  premium, bold, high-stakes
+   World: near-black dark-first · razor sharp · electric gold + crimson edge
+   ============================================================================ */
+[data-brand="j8nix"] {
+  --font-display: "Oswald", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --display-weight: 600;
+  --display-tracking: .01em;
+
+  /* hero hue: electric premium gold */
+  --brand-50:#fdf6e3; --brand-100:#fbebbb; --brand-200:#f7d877; --brand-300:#f2c33f;
+  --brand-400:#e9ad1e; --brand-500:#d4920f; --brand-600:#ad720c; --brand-700:#85560d;
+  --brand-800:#5e3d0c; --brand-900:#3f2908; --brand-950:#271905;
+  /* signature: crimson edge */
+  --signature-400:#f0556b; --signature-500:#e11d48; --signature-600:#be123c;
+  --brand-gradient: linear-gradient(120deg,#f2c33f 0%,#d4920f 50%,#1a1410 110%);
+  --brand-contrast:#1a1206;
+
+  --tint:#2a2018; --tint-amt:14%;        /* warm charcoal neutrals */
+  --radius-unit:4px;                     /* razor sharp */
+  --dur-scale:.75;                       /* snappy */
+  --shadow-color: 0 0 0;
+  --shadow-strength:1.4;                 /* dramatic depth */
+}
+[data-brand="j8nix"][data-mode="dark"] { --tint:#3a2c1c; --tint-amt:16%; }

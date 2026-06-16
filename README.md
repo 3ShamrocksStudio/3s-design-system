@@ -1,63 +1,64 @@
-# 3Shamrocks Studio — Design System
+# 3Shamrocks Studio — Brand & Product Playbook
 
-The single source of truth every 3S product (apps + websites) inherits.
-Code-as-design: the system **is** code — CSS custom-property tokens plus
-reusable HTML/CSS components — rendered as a live, approvable style guide.
+**Not one look forced on every product — a method.** The studio builds a
+distinct brand per product, then generates that product's UI, layout and website
+*from* its brand. This repo holds the two halves that make that repeatable.
 
-🟢 **Live style guide:** https://3shamrocksstudio.github.io/3s-design-system/
+🟢 **Live playbook:** https://3shamrocksstudio.github.io/3s-design-system/
 📘 **Brand Book:** [BRAND_BOOK.md](BRAND_BOOK.md)
 
----
+| Page | What it is |
+|------|-----------|
+| [index.html](index.html) | **Playbook** — the method, the 4-layer architecture, and the "same components, different worlds" proof gallery |
+| [studio.html](studio.html) | **3S Studio Brand Kit** — the studio's *own* identity (logo, palette, type, voice) for the studio website |
+| [framework.html](framework.html) | **Brand → Product Framework** — themeable token architecture, a live brand-switcher playground, accessibility baseline, and the spin-up recipe |
 
-## What's inside
+## Files
 
 | File | Purpose |
 |------|---------|
-| `tokens.css` | Design tokens — primitives, semantic (light/dark) + per-product accent themes |
-| `components.css` | Core components: buttons, cards, forms, nav/tab bar, modals/sheets, badges, toasts, lists, avatars, progress, empty states |
-| `styleguide.css` | Chrome for the live style-guide site (not shipped to products) |
-| `index.html` | The live, rendered style guide — light/dark toggle + 5 product themes |
-| `BRAND_BOOK.md` | Written guidelines: voice, color psychology, type, logo rules, accessibility, do's & don'ts |
-| `assets/` | Logo + monogram PNGs |
+| `tokens.css` | The token **architecture** — Layer 0 primitives, the Layer 1 brand knobs, Layer 2 semantic mapping (light/dark). Imposes **no** palette. |
+| `brands.css` | Example **brand worlds** — one Layer-1 block each for `trashure`, `shomer`, `milo`, `j8nix` (3S house lives in `tokens.css`). |
+| `components.css` | Shared **component patterns** (Layer 3) — consume only semantic tokens. |
+| `styleguide.css`, `app.js` | The docs-site chrome and behaviour (not shipped to products). |
+| `BRAND_BOOK.md` | The written guidelines. |
+| `assets/` | Logo + monogram. |
 
-## Use it in a product
+## How a product uses it
 
 ```html
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
+<!-- plus this product's own Layer-1 brand block -->
 
-<html data-theme="th" data-mode="dark">
-  <button class="btn">Inherits the system, themed orange, dark mode</button>
+<html data-brand="trashure" data-mode="dark">
+  <button class="btn">Treasure-gold, round, bouncy — its own world</button>
 </html>
 ```
 
-- `data-mode` = `light` | `dark`
-- `data-theme` = `3s` | `th` | `shomer` | `tend` | `j8nix`
+- `data-brand` selects the product's world (or omit for the 3S house brand).
+- `data-mode` = `light` | `dark`.
+- Product code references **semantic tokens** (`--bg`, `--surface`, `--text`,
+  `--accent`, `--success`…), never primitives or hex.
 
-Never hard-code hex in product code — build on the semantic tokens
-(`--bg`, `--surface`, `--text`, `--accent-500`, `--success`, …) so theming and
-light/dark work automatically.
+## Spin up a new product brand
 
-## The system at a glance
+Copy one `[data-brand]` block, set the knobs (brand ramp, `--tint`,
+`--font-display`/`--font-body`, `--radius-unit`, `--dur-scale`), add
+`data-brand="x"` to the root. The whole UI re-generates — no component CSS
+changes. Full recipe in [framework.html](framework.html) and the Brand Book.
 
-- **Brand:** cosmic indigo (`#5f4fcc`) + shamrock green (`#52cc7a`)
-- **Neutrals:** navy-tinted slate ramp (`#fff → #0a0f1c`)
-- **Semantics:** success/emerald · warning/amber · danger/rose · info/sky — all distinct
-- **Fonts:** Space Grotesk (display) · Inter (UI) · Heebo (Hebrew) · JetBrains Mono (code)
-- **Product themes:** TH/orange · Shomer/gold · Tend/clay · J8NIX/gold-navy
+## What's actually shared across products
+
+The token **architecture**, the component **patterns**, the **accessibility**
+baseline (WCAG AA), and the **logo + copyright** rules. *Not* a palette, type, or
+look — those are per-product.
 
 ## Develop locally
 
-It's static — open `index.html`, or:
-
 ```bash
-python3 -m http.server 8080   # then visit http://localhost:8080
+python3 -m http.server 8137   # then open http://localhost:8137
 ```
-
-## Versioning
-
-Semantic-ish. `v1.0` is the foundation. Token names are a public contract —
-add tokens freely; renaming/removing is a breaking change.
 
 ---
 
