@@ -1,0 +1,313 @@
+/* ============================================================================
+   3SHAMROCKS STUDIO — DESIGN TOKENS
+   The single source of truth. Every 3S product inherits this file.
+   ----------------------------------------------------------------------------
+   Token layers:
+     1. PRIMITIVES   — raw scale values. Never reference directly in product UI.
+     2. SEMANTIC     — meaning-based aliases (bg, surface, text, border…).
+                       Re-mapped for light & dark mode.
+     3. ACCENT       — per-product theming layer. Swap one block, stay on-system.
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   1. PRIMITIVES  (immutable scales)
+   ---------------------------------------------------------------------------- */
+:root {
+  /* — Brand: Cosmic Indigo (primary) — the "world" 3S products live in ------ */
+  --indigo-50:  #eeecfb;
+  --indigo-100: #dcd8f6;
+  --indigo-200: #bcb4ee;
+  --indigo-300: #9a8ee4;
+  --indigo-400: #7a6bd8;
+  --indigo-500: #5f4fcc;  /* core brand */
+  --indigo-600: #4f41b8;
+  --indigo-700: #43388b;  /* logo icon top */
+  --indigo-800: #2e2a63;
+  --indigo-900: #1d1c42;
+  --indigo-950: #121233;
+
+  /* — Brand: Shamrock Green (signature mark) ------------------------------- */
+  --shamrock-50:  #e6fbef;
+  --shamrock-100: #c5f6d8;
+  --shamrock-200: #92ecb4;
+  --shamrock-300: #7cfc90;  /* mark highlight */
+  --shamrock-400: #52cc7a;  /* mark mid */
+  --shamrock-500: #2aa765;
+  --shamrock-600: #18895b;  /* mark deep */
+  --shamrock-700: #136d4a;
+  --shamrock-800: #11543b;
+  --shamrock-900: #0d3f2e;
+
+  /* — Neutrals: navy-tinted slate (cohesion with brand) -------------------- */
+  --slate-0:    #ffffff;
+  --slate-25:   #f8f9fb;
+  --slate-50:   #f1f3f7;
+  --slate-100:  #e6e9f0;
+  --slate-200:  #d2d8e4;
+  --slate-300:  #b2bccd;
+  --slate-400:  #8593aa;
+  --slate-500:  #5f6d85;
+  --slate-600:  #45526a;
+  --slate-700:  #2d3f54;  /* logo wordmark navy */
+  --slate-800:  #1f2c3e;
+  --slate-850:  #1a2436;
+  --slate-900:  #141d2e;
+  --slate-950:  #101729;  /* logo icon bottom */
+  --slate-1000: #0a0f1c;
+
+  /* — Semantic hues (color psychology, all distinct) ----------------------- */
+  /* Success — emerald: growth, completion, "go" */
+  --green-400: #34d399;
+  --green-500: #16a34a;
+  --green-600: #15803d;
+  --green-bg:  #dcfce7;
+  /* Warning — amber: caution, attention without alarm */
+  --amber-400: #fbbf24;
+  --amber-500: #f59e0b;
+  --amber-600: #d97706;
+  --amber-bg:  #fef3c7;
+  /* Danger — rose-red: stop, destructive, error */
+  --red-400:   #f87171;
+  --red-500:   #e5484d;
+  --red-600:   #c4373c;
+  --red-bg:    #fee2e2;
+  /* Info — sky: neutral information, links, in-progress */
+  --blue-400:  #60a5fa;
+  --blue-500:  #3b82f6;
+  --blue-600:  #2563eb;
+  --blue-bg:   #dbeafe;
+
+  /* — Brand gradients ------------------------------------------------------ */
+  --grad-cosmic:   linear-gradient(155deg, #43388b 0%, #1a1d3b 55%, #101729 100%);
+  --grad-shamrock: linear-gradient(180deg, #9ef484 0%, #52cc7a 50%, #18895b 100%);
+  --grad-brand:    linear-gradient(120deg, var(--indigo-500) 0%, var(--shamrock-500) 100%);
+
+  /* ------------------------------------------------------------------------
+     TYPOGRAPHY
+     ------------------------------------------------------------------------ */
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;       /* echoes the geometric logotype */
+  --font-ui:      "Inter", system-ui, -apple-system, Segoe UI, sans-serif;
+  --font-hebrew:  "Heebo", "Inter", system-ui, sans-serif;               /* full Hebrew + Latin coverage */
+  --font-mono:    "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Type scale — 1.250 (major third), 16px base */
+  --text-xs:   0.75rem;   /* 12 */
+  --text-sm:   0.875rem;  /* 14 */
+  --text-base: 1rem;      /* 16 */
+  --text-lg:   1.125rem;  /* 18 */
+  --text-xl:   1.25rem;   /* 20 */
+  --text-2xl:  1.5rem;    /* 24 */
+  --text-3xl:  1.953rem;  /* 31 */
+  --text-4xl:  2.441rem;  /* 39 */
+  --text-5xl:  3.052rem;  /* 49 */
+  --text-6xl:  3.815rem;  /* 61 */
+
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  --leading-tight:   1.15;
+  --leading-snug:    1.3;
+  --leading-normal:  1.55;
+  --leading-relaxed: 1.75;
+
+  --tracking-tight:  -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide:   0.04em;
+  --tracking-caps:   0.08em;
+
+  /* ------------------------------------------------------------------------
+     SPACING — 4px base, geometric-ish ramp
+     ------------------------------------------------------------------------ */
+  --space-0:  0;
+  --space-1:  0.25rem;  /* 4  */
+  --space-2:  0.5rem;   /* 8  */
+  --space-3:  0.75rem;  /* 12 */
+  --space-4:  1rem;     /* 16 */
+  --space-5:  1.5rem;   /* 24 */
+  --space-6:  2rem;     /* 32 */
+  --space-7:  2.5rem;   /* 40 */
+  --space-8:  3rem;     /* 48 */
+  --space-9:  4rem;     /* 64 */
+  --space-10: 6rem;     /* 96 */
+
+  /* ------------------------------------------------------------------------
+     RADII
+     ------------------------------------------------------------------------ */
+  --radius-xs:   4px;
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-2xl:  32px;
+  --radius-full: 999px;
+
+  /* ------------------------------------------------------------------------
+     ELEVATION — shadows tuned for navy-tinted surfaces
+     ------------------------------------------------------------------------ */
+  --shadow-xs: 0 1px 2px rgba(16, 23, 41, 0.06);
+  --shadow-sm: 0 1px 3px rgba(16, 23, 41, 0.10), 0 1px 2px rgba(16, 23, 41, 0.06);
+  --shadow-md: 0 4px 12px rgba(16, 23, 41, 0.10), 0 2px 4px rgba(16, 23, 41, 0.06);
+  --shadow-lg: 0 12px 28px rgba(16, 23, 41, 0.14), 0 4px 8px rgba(16, 23, 41, 0.06);
+  --shadow-xl: 0 24px 50px rgba(16, 23, 41, 0.20), 0 8px 16px rgba(16, 23, 41, 0.08);
+  --shadow-glow: 0 0 0 4px color-mix(in srgb, var(--accent-500) 22%, transparent);
+
+  /* ------------------------------------------------------------------------
+     MOTION
+     ------------------------------------------------------------------------ */
+  --ease-standard:   cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
+  --ease-spring:     cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast:   120ms;
+  --dur-base:   200ms;
+  --dur-slow:   320ms;
+  --dur-slower: 480ms;
+
+  /* ------------------------------------------------------------------------
+     LAYOUT
+     ------------------------------------------------------------------------ */
+  --container: 1180px;
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent-500) 45%, transparent);
+}
+
+/* ----------------------------------------------------------------------------
+   2. SEMANTIC TOKENS — LIGHT MODE (default)
+   ---------------------------------------------------------------------------- */
+:root,
+[data-mode="light"] {
+  color-scheme: light;
+
+  --bg:            var(--slate-25);
+  --bg-subtle:     var(--slate-50);
+  --surface:       var(--slate-0);
+  --surface-raised:var(--slate-0);
+  --surface-sunken:var(--slate-50);
+  --overlay:       rgba(16, 23, 41, 0.45);
+
+  --text:          var(--slate-900);
+  --text-secondary:var(--slate-600);
+  --text-muted:    var(--slate-500);
+  --text-on-accent:#ffffff;
+  --text-inverse:  var(--slate-0);
+
+  --border:        var(--slate-200);
+  --border-strong: var(--slate-300);
+  --border-subtle: var(--slate-100);
+
+  --field-bg:      var(--slate-0);
+  --field-border:  var(--slate-300);
+
+  /* semantic states */
+  --success: var(--green-500);  --success-bg: var(--green-bg); --success-fg: var(--green-600);
+  --warning: var(--amber-500);  --warning-bg: var(--amber-bg); --warning-fg: var(--amber-600);
+  --danger:  var(--red-500);    --danger-bg:  var(--red-bg);   --danger-fg:  var(--red-600);
+  --info:    var(--blue-500);   --info-bg:    var(--blue-bg);  --info-fg:    var(--blue-600);
+}
+
+/* ----------------------------------------------------------------------------
+   SEMANTIC TOKENS — DARK MODE  (the native 3S "cosmic" environment)
+   ---------------------------------------------------------------------------- */
+[data-mode="dark"] {
+  color-scheme: dark;
+
+  --bg:            var(--slate-950);
+  --bg-subtle:     var(--slate-900);
+  --surface:       var(--slate-850);
+  --surface-raised:var(--slate-800);
+  --surface-sunken:var(--slate-900);
+  --overlay:       rgba(6, 9, 18, 0.66);
+
+  --text:          var(--slate-50);
+  --text-secondary:var(--slate-300);
+  --text-muted:    var(--slate-400);
+  --text-on-accent:#ffffff;
+  --text-inverse:  var(--slate-950);
+
+  --border:        color-mix(in srgb, var(--slate-300) 16%, transparent);
+  --border-strong: color-mix(in srgb, var(--slate-300) 28%, transparent);
+  --border-subtle: color-mix(in srgb, var(--slate-300) 9%, transparent);
+
+  --field-bg:      var(--slate-900);
+  --field-border:  color-mix(in srgb, var(--slate-300) 22%, transparent);
+
+  --success: var(--green-400);  --success-bg: color-mix(in srgb, var(--green-500) 22%, var(--slate-900)); --success-fg: var(--green-400);
+  --warning: var(--amber-400);  --warning-bg: color-mix(in srgb, var(--amber-500) 22%, var(--slate-900)); --warning-fg: var(--amber-400);
+  --danger:  var(--red-400);    --danger-bg:  color-mix(in srgb, var(--red-500) 24%, var(--slate-900));   --danger-fg:  var(--red-400);
+  --info:    var(--blue-400);   --info-bg:    color-mix(in srgb, var(--blue-500) 24%, var(--slate-900));  --info-fg:    var(--blue-400);
+
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4), 0 2px 4px rgba(0,0,0,0.3);
+  --shadow-lg: 0 12px 28px rgba(0,0,0,0.5), 0 4px 8px rgba(0,0,0,0.3);
+  --shadow-xl: 0 24px 50px rgba(0,0,0,0.6), 0 8px 16px rgba(0,0,0,0.4);
+}
+
+/* ============================================================================
+   3. ACCENT THEMING LAYER
+   Each product overrides ONLY the --accent-* ramp. Structure is inherited.
+   Apply with  data-theme="th | shomer | tend | j8nix"  on any element.
+   Default (no data-theme) = the 3S house indigo.
+   ============================================================================ */
+:root,
+[data-theme="3s"] {
+  --accent-50:  var(--indigo-50);
+  --accent-100: var(--indigo-100);
+  --accent-300: var(--indigo-300);
+  --accent-400: var(--indigo-400);
+  --accent-500: var(--indigo-500);
+  --accent-600: var(--indigo-600);
+  --accent-700: var(--indigo-700);
+  --accent-contrast: #ffffff;
+  --accent-gradient: var(--grad-brand);
+}
+
+/* Trashure-Hunters™ — cosmic navy + treasure orange */
+[data-theme="th"] {
+  --accent-50:  #fff3e9;
+  --accent-100: #ffe1c7;
+  --accent-300: #ffb877;
+  --accent-400: #fb923c;
+  --accent-500: #f97316;
+  --accent-600: #ea580c;
+  --accent-700: #c2410c;
+  --accent-contrast: #1a1205;
+  --accent-gradient: linear-gradient(120deg, #fb923c 0%, #f97316 60%, #1d1c42 100%);
+}
+
+/* Shomergency™ — navy + signal gold */
+[data-theme="shomer"] {
+  --accent-50:  #fdf6e3;
+  --accent-100: #fbeec2;
+  --accent-300: #ecd06f;
+  --accent-400: #e0b842;
+  --accent-500: #d4af37;
+  --accent-600: #b8902a;
+  --accent-700: #8f6f1f;
+  --accent-contrast: #1a1505;
+  --accent-gradient: linear-gradient(120deg, #e0b842 0%, #d4af37 55%, #1d1c42 100%);
+}
+
+/* Tend™ — soft, warm clay + sage */
+[data-theme="tend"] {
+  --accent-50:  #fbf1ec;
+  --accent-100: #f6ddd2;
+  --accent-300: #e3a98f;
+  --accent-400: #d68f73;
+  --accent-500: #c5765a;
+  --accent-600: #a85e45;
+  --accent-700: #874a36;
+  --accent-contrast: #ffffff;
+  --accent-gradient: linear-gradient(120deg, #e3a98f 0%, #c5765a 55%, #6b8f71 100%);
+}
+
+/* J8NIX™ — premium gold + cosmic navy */
+[data-theme="j8nix"] {
+  --accent-50:  #fdf7e6;
+  --accent-100: #fbedbf;
+  --accent-300: #f3d573;
+  --accent-400: #efc653;
+  --accent-500: #e6b33a;
+  --accent-600: #c8951f;
+  --accent-700: #9a7115;
+  --accent-contrast: #16130a;
+  --accent-gradient: linear-gradient(120deg, #f3d573 0%, #e6b33a 50%, #121233 100%);
+}

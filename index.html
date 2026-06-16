@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light" data-theme="3s">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3Shamrocks Studio — Design System</title>
+<meta name="description" content="The 3Shamrocks Studio design system & brand book. Tokens, components, and brand rules that every 3S product inherits.">
+<link rel="icon" href="assets/3S_logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="styleguide.css">
+</head>
+<body>
+<div class="sg-shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sg-side">
+    <div class="sg-side__logo">
+      <div class="backing"><img src="assets/3shamrocks_black.png" alt="3Shamrocks Studio logo"></div>
+    </div>
+    <nav class="sg-nav">
+      <a href="#foundations">Overview</a>
+      <span class="group">Foundations</span>
+      <a href="#color">Color</a>
+      <a href="#themes">Product Themes</a>
+      <a href="#type">Typography</a>
+      <a href="#space">Spacing &amp; Radii</a>
+      <a href="#elevation">Elevation &amp; Motion</a>
+      <span class="group">Components</span>
+      <a href="#buttons">Buttons</a>
+      <a href="#forms">Forms &amp; Inputs</a>
+      <a href="#cards">Cards</a>
+      <a href="#status">Badges &amp; Status</a>
+      <a href="#feedback">Toasts &amp; Empty</a>
+      <a href="#nav">Navigation</a>
+      <a href="#data">Lists, Avatars, Progress</a>
+      <a href="#overlays">Modals &amp; Sheets</a>
+      <span class="group">Brand</span>
+      <a href="#logo">Logo Rules</a>
+      <a href="#voice">Voice &amp; Do/Don't</a>
+    </nav>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="sg-main">
+
+    <!-- topbar with live controls -->
+    <div class="sg-topbar">
+      <strong style="font-family:var(--font-display)">Design System</strong>
+      <div class="sg-controls">
+        <div class="segmented" role="tablist" aria-label="Color mode">
+          <button id="modeLight" aria-selected="true" onclick="setMode('light')">☀︎ Light</button>
+          <button id="modeDark" aria-selected="false" onclick="setMode('dark')">☾ Dark</button>
+        </div>
+        <div class="sg-row" aria-label="Product accent theme" style="gap:8px">
+          <button class="theme-dot" title="3S House (Indigo)" aria-pressed="true" onclick="setTheme('3s',this)" style="background:#5f4fcc"></button>
+          <button class="theme-dot" title="Trashure-Hunters (Orange)" aria-pressed="false" onclick="setTheme('th',this)" style="background:#f97316"></button>
+          <button class="theme-dot" title="Shomergency (Gold)" aria-pressed="false" onclick="setTheme('shomer',this)" style="background:#d4af37"></button>
+          <button class="theme-dot" title="Tend (Warm Clay)" aria-pressed="false" onclick="setTheme('tend',this)" style="background:#c5765a"></button>
+          <button class="theme-dot" title="J8NIX (Gold/Navy)" aria-pressed="false" onclick="setTheme('j8nix',this)" style="background:#e6b33a"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <header class="sg-hero" id="foundations">
+      <div class="sg-hero__inner">
+        <div class="sg-hero__mark"><img src="assets/3S_logo.png" alt="3S monogram"></div>
+        <h1>One studio. One system. Every product.</h1>
+        <p>The 3Shamrocks Studio design system is code-as-design — a single source of truth of tokens, components and brand rules that every 3S product inherits, so everything looks like it came from the same world-class studio.</p>
+        <div class="sg-row" style="margin-top:var(--space-5)">
+          <span class="badge" style="background:rgba(255,255,255,.12);color:#fff">v1.0</span>
+          <span class="badge" style="background:rgba(255,255,255,.12);color:#fff">WCAG AA</span>
+          <span class="badge" style="background:rgba(255,255,255,.12);color:#fff">Light + Dark</span>
+          <span class="badge" style="background:rgba(255,255,255,.12);color:#fff">5 product themes</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- COLOR -->
+    <section class="sg-section" id="color">
+      <div class="sg-eyebrow">Foundations</div>
+      <h2>Color</h2>
+      <p class="lead">A navy-tinted neutral system grounds the brand. Cosmic indigo is the primary; shamrock green is the signature. Four distinct semantic hues carry meaning — and never overlap.</p>
+
+      <div class="sg-subhead">Brand — Cosmic Indigo (primary)</div>
+      <div class="ramp" id="ramp-indigo"></div>
+      <div class="sg-subhead">Brand — Shamrock Green (signature)</div>
+      <div class="ramp" id="ramp-shamrock"></div>
+      <div class="sg-subhead">Neutrals — Navy Slate</div>
+      <div class="ramp" id="ramp-slate"></div>
+
+      <div class="sg-subhead">Semantic — meaning &amp; psychology</div>
+      <div class="sg-grid sg-grid--4">
+        <div class="swatch"><div class="swatch__chip" style="background:var(--success)"></div><div class="swatch__meta"><div class="swatch__name">Success</div><div class="swatch__hex">Emerald · growth, “go”</div></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--warning)"></div><div class="swatch__meta"><div class="swatch__name">Warning</div><div class="swatch__hex">Amber · caution</div></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--danger)"></div><div class="swatch__meta"><div class="swatch__name">Danger</div><div class="swatch__hex">Rose · stop, destroy</div></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--info)"></div><div class="swatch__meta"><div class="swatch__name">Info</div><div class="swatch__hex">Sky · neutral info</div></div></div>
+      </div>
+
+      <div class="sg-subhead">Signature gradients</div>
+      <div class="sg-grid sg-grid--3">
+        <div class="swatch"><div class="swatch__chip" style="height:96px;background:var(--grad-cosmic)"></div><div class="swatch__meta"><div class="swatch__name">Cosmic</div><div class="swatch__hex">indigo → navy</div></div></div>
+        <div class="swatch"><div class="swatch__chip" style="height:96px;background:var(--grad-shamrock)"></div><div class="swatch__meta"><div class="swatch__name">Shamrock</div><div class="swatch__hex">lime → emerald</div></div></div>
+        <div class="swatch"><div class="swatch__chip" style="height:96px;background:var(--grad-brand)"></div><div class="swatch__meta"><div class="swatch__name">Brand</div><div class="swatch__hex">indigo → green</div></div></div>
+      </div>
+    </section>
+
+    <!-- THEMES -->
+    <section class="sg-section" id="themes">
+      <div class="sg-eyebrow">Foundations</div>
+      <h2>Per-product accent themes</h2>
+      <p class="lead">Every product inherits the same neutrals, type, spacing and components — and swaps only the <code>--accent-*</code> ramp. Pick a theme dot in the top bar to retheme this entire page live.</p>
+      <div class="sg-grid sg-grid--4" id="theme-cards"></div>
+      <div class="code" style="margin-top:var(--space-5)"><span class="tok">&lt;div data-theme="th"&gt;</span> … inherits the whole system, orange accent … <span class="tok">&lt;/div&gt;</span></div>
+    </section>
+
+    <!-- TYPE -->
+    <section class="sg-section" id="type">
+      <div class="sg-eyebrow">Foundations</div>
+      <h2>Typography</h2>
+      <p class="lead"><strong>Space Grotesk</strong> for display (it echoes the geometric logotype), <strong>Inter</strong> for UI &amp; body, <strong>Heebo</strong> for full Hebrew + Latin coverage, <strong>JetBrains Mono</strong> for code.</p>
+      <div class="type-row"><div class="type-row__label">5xl / Display</div><div style="font-family:var(--font-display);font-size:var(--text-5xl);font-weight:700;letter-spacing:-.02em">Built like a studio</div></div>
+      <div class="type-row"><div class="type-row__label">3xl / Display</div><div style="font-family:var(--font-display);font-size:var(--text-3xl);font-weight:600">Cohesive by design</div></div>
+      <div class="type-row"><div class="type-row__label">xl / UI</div><div style="font-size:var(--text-xl);font-weight:600">Inter keeps interfaces crisp</div></div>
+      <div class="type-row"><div class="type-row__label">base / Body</div><div style="font-size:var(--text-base)">The quick brown fox jumps over the lazy dog — legible body copy at 16px with comfortable line height.</div></div>
+      <div class="type-row"><div class="type-row__label">base / Hebrew</div><div style="font-family:var(--font-hebrew);font-size:var(--text-xl)" dir="rtl">שומרגנסי — מערכת עיצוב אחת לכל המוצרים</div></div>
+      <div class="type-row"><div class="type-row__label">sm / Mono</div><div style="font-family:var(--font-mono);font-size:var(--text-sm)">--accent-500: #f97316;</div></div>
+    </section>
+
+    <!-- SPACING -->
+    <section class="sg-section" id="space">
+      <div class="sg-eyebrow">Foundations</div>
+      <h2>Spacing &amp; Radii</h2>
+      <p class="lead">A 4px base spacing ramp and a coherent radius scale keep rhythm and roundness consistent across products.</p>
+      <div class="sg-subhead">Spacing scale (4px base)</div>
+      <div class="sg-stack" id="space-rows"></div>
+      <div class="sg-subhead">Radii</div>
+      <div class="sg-row">
+        <div style="text-align:center"><div style="width:80px;height:64px;background:var(--accent-500);border-radius:var(--radius-xs)"></div><div class="sg-caption">xs · 4</div></div>
+        <div style="text-align:center"><div style="width:80px;height:64px;background:var(--accent-500);border-radius:var(--radius-sm)"></div><div class="sg-caption">sm · 8</div></div>
+        <div style="text-align:center"><div style="width:80px;height:64px;background:var(--accent-500);border-radius:var(--radius-md)"></div><div class="sg-caption">md · 12</div></div>
+        <div style="text-align:center"><div style="width:80px;height:64px;background:var(--accent-500);border-radius:var(--radius-lg)"></div><div class="sg-caption">lg · 16</div></div>
+        <div style="text-align:center"><div style="width:80px;height:64px;background:var(--accent-500);border-radius:var(--radius-xl)"></div><div class="sg-caption">xl · 24</div></div>
+        <div style="text-align:center"><div style="width:80px;height:64px;background:var(--accent-500);border-radius:var(--radius-full)"></div><div class="sg-caption">full</div></div>
+      </div>
+    </section>
+
+    <!-- ELEVATION -->
+    <section class="sg-section" id="elevation">
+      <div class="sg-eyebrow">Foundations</div>
+      <h2>Elevation &amp; Motion</h2>
+      <p class="lead">Five shadow steps tuned for navy-tinted surfaces, plus a small set of easing + duration tokens for motion that feels intentional, never busy.</p>
+      <div class="sg-grid sg-grid--4">
+        <div class="card" style="box-shadow:var(--shadow-xs)"><div class="swatch__name">shadow-xs</div></div>
+        <div class="card" style="box-shadow:var(--shadow-sm)"><div class="swatch__name">shadow-sm</div></div>
+        <div class="card" style="box-shadow:var(--shadow-md)"><div class="swatch__name">shadow-md</div></div>
+        <div class="card" style="box-shadow:var(--shadow-lg)"><div class="swatch__name">shadow-lg</div></div>
+      </div>
+      <div class="sg-subhead">Easing &amp; duration</div>
+      <div class="code">--ease-standard <span class="val">cubic-bezier(.2,0,0,1)</span> · --ease-spring <span class="val">cubic-bezier(.34,1.56,.64,1)</span><br>--dur-fast <span class="val">120ms</span> · --dur-base <span class="val">200ms</span> · --dur-slow <span class="val">320ms</span></div>
+    </section>
+
+    <!-- BUTTONS -->
+    <section class="sg-section" id="buttons">
+      <div class="sg-eyebrow">Components</div>
+      <h2>Buttons</h2>
+      <p class="lead">Primary, secondary, ghost and danger — plus an accent-gradient hero button. All sizes inherit the active product theme.</p>
+      <div class="sg-demo">
+        <div class="sg-row">
+          <button class="btn">Primary</button>
+          <button class="btn btn--secondary">Secondary</button>
+          <button class="btn btn--ghost">Ghost</button>
+          <button class="btn btn--danger">Danger</button>
+          <button class="btn btn--accent-fill">Get Started →</button>
+          <button class="btn" disabled>Disabled</button>
+        </div>
+        <div class="sg-row" style="margin-top:var(--space-4)">
+          <button class="btn btn--sm">Small</button>
+          <button class="btn">Default</button>
+          <button class="btn btn--lg">Large</button>
+          <button class="btn btn--icon" aria-label="Add">＋</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMS -->
+    <section class="sg-section" id="forms">
+      <div class="sg-eyebrow">Components</div>
+      <h2>Forms &amp; Inputs</h2>
+      <div class="sg-demo sg-grid sg-grid--2">
+        <div>
+          <div class="field">
+            <label class="label" for="i1">Email <span class="req">*</span></label>
+            <input class="input" id="i1" type="email" placeholder="you@3shamrocks.studio">
+            <span class="field__hint">We’ll never share it.</span>
+          </div>
+          <div class="field">
+            <label class="label" for="i2">Password</label>
+            <input class="input input--error" id="i2" type="password" value="123">
+            <span class="field__error">Must be at least 8 characters.</span>
+          </div>
+          <div class="field">
+            <label class="label" for="i3">Notes</label>
+            <textarea class="textarea" id="i3" placeholder="Tell us more…"></textarea>
+          </div>
+        </div>
+        <div class="sg-stack">
+          <label class="checkbox"><input type="checkbox" checked> Email me product updates</label>
+          <label class="checkbox"><input type="checkbox"> Enable beta features</label>
+          <label class="radio"><input type="radio" name="r" checked> Light</label>
+          <label class="radio"><input type="radio" name="r"> Dark</label>
+          <div class="sg-row" style="margin-top:var(--space-3)">
+            <label class="switch"><input type="checkbox" checked><span class="switch__track"></span></label>
+            <span style="font-size:var(--text-sm);color:var(--text-secondary)">Notifications on</span>
+          </div>
+          <div class="sg-row" style="margin-top:var(--space-3)">
+            <span class="chip chip--selected">All</span>
+            <span class="chip">Active</span>
+            <span class="chip">Archived</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARDS -->
+    <section class="sg-section" id="cards">
+      <div class="sg-eyebrow">Components</div>
+      <h2>Cards</h2>
+      <div class="sg-demo sg-grid sg-grid--3">
+        <article class="card card--interactive">
+          <div class="card__media"></div>
+          <h3 class="card__title">Interactive card</h3>
+          <p class="card__body">Hover me — lifts with elevation and an accent border.</p>
+        </article>
+        <article class="card card--accent">
+          <span class="badge badge--accent">Featured</span>
+          <h3 class="card__title" style="margin-top:var(--space-3)">Accent card</h3>
+          <p class="card__body">A top accent bar ties the card to the active product theme.</p>
+          <button class="btn btn--sm" style="margin-top:var(--space-2)">Open</button>
+        </article>
+        <article class="card">
+          <div class="sg-row" style="margin-bottom:var(--space-3)">
+            <div class="avatar avatar--sm">DM</div>
+            <div><div class="list-row__title">Plain card</div><div class="list-row__sub">Default surface</div></div>
+          </div>
+          <p class="card__body">Cards sit on the surface token and adapt to light/dark automatically.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- STATUS -->
+    <section class="sg-section" id="status">
+      <div class="sg-eyebrow">Components</div>
+      <h2>Badges &amp; Status chips</h2>
+      <p class="lead">Distinct color per state — success, warning, danger and info never share a hue, so status is unmistakable at a glance.</p>
+      <div class="sg-demo">
+        <div class="sg-row">
+          <span class="badge badge--success"><span class="dot"></span>Active</span>
+          <span class="badge badge--warning"><span class="dot"></span>Pending</span>
+          <span class="badge badge--danger"><span class="dot"></span>Overdue</span>
+          <span class="badge badge--info"><span class="dot"></span>In&nbsp;progress</span>
+          <span class="badge badge--neutral"><span class="dot"></span>Draft</span>
+          <span class="badge badge--accent">Pro</span>
+        </div>
+        <div class="sg-row" style="margin-top:var(--space-4)">
+          <span class="chip">Filter</span>
+          <span class="chip chip--selected">Selected ✓</span>
+          <kbd>⌘</kbd><kbd>K</kbd>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEEDBACK -->
+    <section class="sg-section" id="feedback">
+      <div class="sg-eyebrow">Components</div>
+      <h2>Toasts &amp; Empty states</h2>
+      <div class="sg-demo sg-grid sg-grid--2">
+        <div class="sg-stack">
+          <div class="toast toast--success"><div class="toast__icon">✓</div><div><p class="toast__title">Saved</p><p class="toast__msg">Your changes are live.</p></div><button class="toast__close" aria-label="Dismiss">×</button></div>
+          <div class="toast toast--warning"><div class="toast__icon">!</div><div><p class="toast__title">Heads up</p><p class="toast__msg">Your trial ends in 3 days.</p></div><button class="toast__close" aria-label="Dismiss">×</button></div>
+          <div class="toast toast--danger"><div class="toast__icon">✕</div><div><p class="toast__title">Upload failed</p><p class="toast__msg">Check your connection and retry.</p></div><button class="toast__close" aria-label="Dismiss">×</button></div>
+          <div class="toast toast--info"><div class="toast__icon">i</div><div><p class="toast__title">New version</p><p class="toast__msg">v1.1 is available.</p></div><button class="toast__close" aria-label="Dismiss">×</button></div>
+        </div>
+        <div class="card">
+          <div class="empty">
+            <div class="empty__art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h10" stroke-linecap="round"/></svg></div>
+            <h3 class="empty__title">Nothing here yet</h3>
+            <p class="empty__msg">Create your first item and it’ll show up right here.</p>
+            <button class="btn btn--accent-fill">＋ New item</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAV -->
+    <section class="sg-section" id="nav">
+      <div class="sg-eyebrow">Components</div>
+      <h2>Navigation</h2>
+      <div class="sg-demo sg-stack" style="gap:var(--space-5)">
+        <nav class="navbar">
+          <span class="navbar__brand">◆ Product</span>
+          <span class="navbar__links">
+            <a class="nav-link nav-link--active">Home</a>
+            <a class="nav-link">Explore</a>
+            <a class="nav-link">Activity</a>
+            <a class="nav-link">Settings</a>
+          </span>
+        </nav>
+        <div class="segmented">
+          <button aria-selected="true">Day</button>
+          <button aria-selected="false">Week</button>
+          <button aria-selected="false">Month</button>
+        </div>
+        <div class="tabbar" style="max-width:380px">
+          <button class="tab tab--active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8M5 10v10h14V10" stroke-linecap="round" stroke-linejoin="round"/></svg>Home</button>
+          <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4" stroke-linecap="round"/></svg>Search</button>
+          <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2 4 4 0 017 2c0 5.5-7 10-7 10z"/></svg>Saved</button>
+          <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>Profile</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATA -->
+    <section class="sg-section" id="data">
+      <div class="sg-eyebrow">Components</div>
+      <h2>Lists, Avatars &amp; Progress</h2>
+      <div class="sg-demo sg-grid sg-grid--2">
+        <div class="list">
+          <div class="list-row"><div class="avatar avatar--sm">AL</div><div class="list-row__main"><div class="list-row__title">Aria Levi</div><div class="list-row__sub">Completed 3 quests</div></div><span class="badge badge--success">+120</span></div>
+          <div class="list-row"><div class="avatar avatar--sm">BM</div><div class="list-row__main"><div class="list-row__title">Ben Marom</div><div class="list-row__sub">Pending review</div></div><span class="badge badge--warning">Soon</span></div>
+          <div class="list-row"><div class="avatar avatar--sm">CK</div><div class="list-row__main"><div class="list-row__title">Carmel Katz</div><div class="list-row__sub">Overdue task</div></div><span class="badge badge--danger">!</span></div>
+        </div>
+        <div class="sg-stack">
+          <div class="sg-row"><div class="avatar-stack"><div class="avatar avatar--sm">DM</div><div class="avatar avatar--sm">AL</div><div class="avatar avatar--sm">BM</div></div><span style="font-size:var(--text-sm);color:var(--text-muted)">+5 collaborators</span></div>
+          <div class="avatar avatar--lg avatar--ring">3S</div>
+          <div><div class="sg-caption">Progress bar · 70%</div><div class="progress"><div class="progress__bar" style="width:70%"></div></div></div>
+          <div class="sg-row" style="margin-top:var(--space-2)">
+            <div class="progress-ring" style="--val:70" data-label="70%"></div>
+            <div class="progress-ring" style="--val:35" data-label="35%"></div>
+            <div class="progress-ring" style="--val:92" data-label="92%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERLAYS -->
+    <section class="sg-section" id="overlays">
+      <div class="sg-eyebrow">Components</div>
+      <h2>Modals &amp; Sheets</h2>
+      <div class="sg-grid sg-grid--2">
+        <div class="sg-demo" style="min-height:300px;position:relative">
+          <div class="modal-scrim" style="position:absolute">
+            <div class="modal">
+              <h3 class="modal__title">Delete project?</h3>
+              <p style="margin:0">This permanently removes the project and all of its data. This can’t be undone.</p>
+              <div class="modal__actions">
+                <button class="btn btn--ghost">Cancel</button>
+                <button class="btn btn--danger">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sg-demo" style="min-height:300px;position:relative;overflow:hidden">
+          <div class="sheet" style="position:absolute">
+            <div class="sheet__grabber"></div>
+            <h3 style="margin:0 0 var(--space-2)">Quick add</h3>
+            <div class="field"><input class="input" placeholder="Task name"></div>
+            <button class="btn btn--block btn--accent-fill">Add task</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGO -->
+    <section class="sg-section" id="logo">
+      <div class="sg-eyebrow">Brand</div>
+      <h2>Logo &amp; branding rules</h2>
+      <p class="lead">The 3Shamrocks logo PNG <strong>always</strong> sits on a dark-grey backing for consistent contrast across any surface. Product names take a ™. Copyright reads exactly as shown.</p>
+      <div class="sg-grid sg-grid--2">
+        <div class="dd dd--do">
+          <div class="dd__tag">✓ Do</div>
+          <div style="background:var(--slate-800);padding:var(--space-5);border-radius:var(--radius-md);display:grid;place-items:center">
+            <img src="assets/3shamrocks_black.png" alt="3Shamrocks Studio logo on dark backing" style="height:38px">
+          </div>
+          <p style="margin:var(--space-3) 0 0;font-size:var(--text-sm)">Logo on a dark-grey backing — always.</p>
+        </div>
+        <div class="dd dd--dont">
+          <div class="dd__tag">✕ Don't</div>
+          <div style="background:#fff;padding:var(--space-5);border-radius:var(--radius-md);display:grid;place-items:center">
+            <img src="assets/3shamrocks_black.png" alt="incorrect logo usage" style="height:38px;opacity:.9">
+          </div>
+          <p style="margin:var(--space-3) 0 0;font-size:var(--text-sm)">Don’t place the logo on plain white, photos, or accent colors.</p>
+        </div>
+      </div>
+      <div class="sg-subhead">Codified rules</div>
+      <div class="code">
+        Copyright line: <span class="val">© 2026 3Shamrocks Studio. All rights reserved.</span><br>
+        Product names: <span class="val">Trashure-Hunters™ · Shomergency™ · Tend™ · J8NIX™ · Chore Wars™</span><br>
+        Backing: <span class="val">--slate-800 (#1f2c3e)</span> · Clear space ≥ logo height ÷ 2 · Min height 24px
+      </div>
+      <p style="margin-top:var(--space-4);color:var(--text-muted);font-size:var(--text-sm)">© 2026 3Shamrocks Studio. All rights reserved.</p>
+    </section>
+
+    <!-- VOICE -->
+    <section class="sg-section" id="voice">
+      <div class="sg-eyebrow">Brand</div>
+      <h2>Voice &amp; Do / Don't</h2>
+      <p class="lead">Premium but warm. Confident, never corporate. We speak like a studio that sweats the details — clear, human, a little playful.</p>
+      <div class="sg-grid sg-grid--2">
+        <div class="dd dd--do">
+          <div class="dd__tag">✓ Do</div>
+          <ul style="margin:0;padding-left:1.1em;font-size:var(--text-sm);color:var(--text)">
+            <li>Use tokens — never hard-coded hex in product code.</li>
+            <li>Keep one accent per product; inherit everything else.</li>
+            <li>Meet WCAG AA contrast (4.5:1 text, 3:1 UI).</li>
+            <li>Respect <code>prefers-reduced-motion</code>.</li>
+          </ul>
+        </div>
+        <div class="dd dd--dont">
+          <div class="dd__tag">✕ Don't</div>
+          <ul style="margin:0;padding-left:1.1em;font-size:var(--text-sm);color:var(--text)">
+            <li>Don’t invent new component styles per product.</li>
+            <li>Don’t reuse one status color for two states.</li>
+            <li>Don’t ship the logo without its dark backing.</li>
+            <li>Don’t mix more than one accent hue in a UI.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sg-foot">
+      3Shamrocks Studio Design System · v1.0 — code-as-design, built to be inherited.<br>
+      © 2026 3Shamrocks Studio. All rights reserved.
+    </footer>
+
+  </main>
+</div>
+
+<script>
+/* ---- Live controls (no eval, fully sanitized) ---- */
+function setMode(mode){
+  document.documentElement.setAttribute('data-mode', mode);
+  document.getElementById('modeLight').setAttribute('aria-selected', mode==='light');
+  document.getElementById('modeDark').setAttribute('aria-selected', mode==='dark');
+  try { localStorage.setItem('sg-mode', mode); } catch(e){}
+}
+function setTheme(theme, el){
+  document.documentElement.setAttribute('data-theme', theme);
+  document.querySelectorAll('.theme-dot').forEach(function(d){ d.setAttribute('aria-pressed','false'); });
+  if (el) el.setAttribute('aria-pressed','true');
+  try { localStorage.setItem('sg-theme', theme); } catch(e){}
+}
+
+/* ---- Build color ramps from computed tokens (read-only) ---- */
+var RAMPS = {
+  'ramp-indigo':   ['50','100','200','300','400','500','600','700','800','900','950'].map(function(s){return '--indigo-'+s;}),
+  'ramp-shamrock': ['50','100','200','300','400','500','600','700','800','900'].map(function(s){return '--shamrock-'+s;}),
+  'ramp-slate':    ['0','50','100','200','300','400','500','600','700','800','900'].map(function(s){return '--slate-'+s;})
+};
+var cs = getComputedStyle(document.documentElement);
+Object.keys(RAMPS).forEach(function(id){
+  var host = document.getElementById(id); if(!host) return;
+  RAMPS[id].forEach(function(varName){
+    var val = cs.getPropertyValue(varName).trim();
+    var cell = document.createElement('div');
+    cell.style.background = 'var('+varName+')';
+    var lum = parseInt(varName.replace(/\D/g,''),10) || 0;
+    cell.style.color = lum >= 400 ? '#fff' : 'rgba(20,29,46,.7)';
+    cell.textContent = varName.split('-').pop();
+    cell.title = varName + ' · ' + val;
+    host.appendChild(cell);
+  });
+});
+
+/* ---- Spacing rows ---- */
+var SPACES = [['1','4px'],['2','8px'],['3','12px'],['4','16px'],['5','24px'],['6','32px'],['7','40px'],['8','48px'],['9','64px']];
+var sr = document.getElementById('space-rows');
+SPACES.forEach(function(p){
+  var row = document.createElement('div'); row.className='sg-row';
+  var bar = document.createElement('div');
+  bar.style.height='16px'; bar.style.width='var(--space-'+p[0]+')'; bar.style.background='var(--accent-500)'; bar.style.borderRadius='3px';
+  var lbl = document.createElement('span'); lbl.className='sg-caption'; lbl.style.marginTop='0'; lbl.textContent='space-'+p[0]+' · '+p[1];
+  row.appendChild(bar); row.appendChild(lbl); sr.appendChild(row);
+});
+
+/* ---- Theme preview cards ---- */
+var THEMES = [
+  ['3s','3S House','Cosmic indigo','The studio default. Indigo + green DNA.'],
+  ['th','Trashure-Hunters™','Navy + treasure orange','Playful, adventurous, high-energy.'],
+  ['shomer','Shomergency™','Navy + signal gold','Trusted, alert, civic & dependable.'],
+  ['tend','Tend™','Warm clay + sage','Soft, caring, calm and human.'],
+  ['j8nix','J8NIX™','Gold + cosmic navy','Premium, bold, high-stakes.']
+];
+var tc = document.getElementById('theme-cards');
+THEMES.forEach(function(t){
+  var card = document.createElement('div'); card.className='card'; card.setAttribute('data-theme', t[0]);
+  card.innerHTML =
+    '<div style="height:56px;border-radius:var(--radius-md);background:var(--accent-gradient);margin-bottom:var(--space-3)"></div>'+
+    '<div class="card__title" style="font-size:var(--text-base)">'+t[1]+'</div>'+
+    '<div class="swatch__hex" style="margin-bottom:var(--space-3)">'+t[2]+'</div>'+
+    '<p class="card__body">'+t[3]+'</p>'+
+    '<button class="btn btn--sm" style="margin-top:var(--space-3)">Accent button</button>';
+  tc.appendChild(card);
+});
+
+/* ---- Restore saved prefs ---- */
+try {
+  var m = localStorage.getItem('sg-mode'); if(m) setMode(m);
+  var th = localStorage.getItem('sg-theme');
+  if(th){ var dot = document.querySelector('.theme-dot[title*=""]'); document.documentElement.setAttribute('data-theme', th); }
+} catch(e){}
+</script>
+</body>
+</html>
