@@ -17,7 +17,10 @@
 <body>
 
 <header class="top">
-  <div class="top__brand"><div class="backing"><img src="assets/3shamrocks_black.png" alt="3Shamrocks Studio"></div></div>
+  <a class="top__brand" href="index.html" aria-label="3Shamrocks Studio — home">
+    <img class="logo-wordmark logo-wordmark--on-light" src="assets/3shamrocks_black.png" alt="3Shamrocks Studio">
+    <img class="logo-wordmark logo-wordmark--on-dark" src="assets/3shamrocks.png" alt="" aria-hidden="true">
+  </a>
   <nav class="top__nav">
     <a href="index.html">Playbook</a>
     <a href="studio.html">Studio Brand</a>
@@ -171,7 +174,7 @@
     <h2>Logo &amp; legal — across every product</h2>
     <p class="lead">Regardless of brand world, two rules never change.</p>
     <div class="grid grid--2">
-      <div class="card"><h4>Logo on dark-grey backing</h4><div style="background:#1f2c3e;padding:var(--space-5);border-radius:var(--radius-md);display:grid;place-items:center;margin-top:var(--space-3)"><img src="assets/3shamrocks_black.png" alt="logo on dark backing" style="height:34px"></div></div>
+      <div class="card"><h4>Logo — large &amp; unboxed</h4><p class="card__body" style="margin:var(--space-2) 0 var(--space-3)">Use the real wordmark large; match the colour version to the surface. Never box, circle, shrink, recolour or fabricate it.</p><div style="background:#101729;padding:var(--space-5);border-radius:var(--radius-md);display:grid;place-items:center"><img src="assets/3shamrocks.png" alt="3Shamrocks Studio wordmark" style="height:32px"></div></div>
       <div class="card"><h4>Copyright &amp; trademark</h4><div class="code" style="margin-top:var(--space-3)">© 2026 3Shamrocks Studio. All rights reserved.
 Product names take ™ on prominent use.</div></div>
     </div>
@@ -186,11 +189,11 @@ Product names take ™ on prominent use.</div></div>
       <div class="step"><div><h4>Author the Layer-1 block</h4><p>Copy the knobs block above into <code>brands.css</code> (or the product repo). Set the brand ramp, <code>--tint</code>, fonts, <code>--radius-unit</code>, <code>--dur-scale</code>. Add <code>data-brand="x"</code> to the app root.</p></div></div>
       <div class="step"><div><h4>Assemble the UI</h4><p>Build screens from the shared component patterns. They inherit the brand automatically — no per-product CSS rewrites.</p></div></div>
       <div class="step"><div><h4>Generate the marketing site</h4><p>The same tokens drive the website, so product and site are visually identical by construction.</p></div></div>
-      <div class="step"><div><h4>Verify &amp; ship</h4><p>Run the accessibility baseline: contrast, focus, target sizes, reduced-motion. Place the logo on its dark backing, add the copyright line, ship.</p></div></div>
+      <div class="step"><div><h4>Verify &amp; ship</h4><p>Run the accessibility baseline: contrast, focus, target sizes, reduced-motion. Place the logo large and unboxed (colour version matched to the surface), add the copyright line, ship.</p></div></div>
     </div>
   </section>
 
-  <footer class="foot">Brand → Product Framework · v1.0 — © 2026 3Shamrocks Studio. All rights reserved.</footer>
+  <footer class="foot">Brand → Product Framework · v2.1 — © 2026 3Shamrocks Studio. All rights reserved.</footer>
 </main>
 
 <script src="app.js"></script>

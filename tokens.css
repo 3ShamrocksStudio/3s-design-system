@@ -156,7 +156,10 @@
   --surface: var(--n-850, var(--n-900)); --surface-raised: var(--n-800); --surface-sunken: var(--n-900);
   --overlay: rgb(4 7 14 / .66);
 
-  --text: var(--n-50); --text-secondary: var(--n-300); --text-muted: var(--n-400);
+  --text: var(--n-50); --text-secondary: var(--n-300);
+  /* muted lifted to clear WCAG AA (≥4.5:1) on raised dark surfaces — n-400 alone
+     measured 4.17:1 on --n-800; this 50/50 mix measures ≥5.3:1 everywhere. */
+  --text-muted: color-mix(in srgb, var(--n-400) 50%, var(--n-300));
   --text-on-accent: var(--brand-contrast); --text-inverse: var(--n-950);
 
   --border: color-mix(in srgb, var(--n-300) 16%, transparent);

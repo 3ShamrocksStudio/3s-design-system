@@ -17,7 +17,10 @@
 <body>
 
 <header class="top">
-  <div class="top__brand"><div class="backing"><img src="assets/3shamrocks_black.png" alt="3Shamrocks Studio"></div></div>
+  <a class="top__brand" href="index.html" aria-label="3Shamrocks Studio — home">
+    <img class="logo-wordmark logo-wordmark--on-light" src="assets/3shamrocks_black.png" alt="3Shamrocks Studio">
+    <img class="logo-wordmark logo-wordmark--on-dark" src="assets/3shamrocks.png" alt="" aria-hidden="true">
+  </a>
   <nav class="top__nav">
     <a href="index.html">Playbook</a>
     <a href="studio.html" class="is-active">Studio Brand</a>
@@ -58,33 +61,38 @@
   <section class="sec">
     <div class="eyebrow">Logo</div>
     <h2>Logo &amp; usage</h2>
-    <p class="lead">The 3Shamrocks wordmark <strong>always</strong> sits on a dark-grey backing for consistent contrast on any surface. The monogram carries its own cosmic gradient and stands alone.</p>
+    <p class="lead">The wordmark ships in <strong>two real colour versions</strong> — dark-navy for light surfaces, light for dark. Show it <strong>large</strong>, give it room, and <strong>never box it</strong> in a plate, chip or circle frame. Match the version to the surface so it reads cleanly — never recolour, and never fabricate it. The only source is the real files in <code>Brand-Assets/</code>.</p>
     <div class="grid grid--2">
       <div class="dd dd--do">
-        <div class="dd__tag">✓ Do — wordmark on dark-grey backing</div>
-        <div style="background:#1f2c3e;padding:var(--space-6);border-radius:var(--radius-md);display:grid;place-items:center">
-          <img src="assets/3shamrocks_black.png" alt="3Shamrocks Studio logo on dark backing" style="height:40px">
+        <div class="dd__tag">✓ Do — large, unboxed, version matched to the surface</div>
+        <div style="background:var(--surface);border:1px solid var(--border);padding:var(--space-6);border-radius:var(--radius-md);display:grid;place-items:center">
+          <img src="assets/3shamrocks_black.png" alt="3Shamrocks Studio wordmark on a light surface" style="height:46px">
+        </div>
+        <div style="background:#101729;padding:var(--space-6);border-radius:var(--radius-md);display:grid;place-items:center;margin-top:var(--space-3)">
+          <img src="assets/3shamrocks.png" alt="3Shamrocks Studio wordmark on a dark surface" style="height:46px">
         </div>
       </div>
       <div class="dd dd--dont">
-        <div class="dd__tag">✕ Don’t — never on white, photos or colour</div>
-        <div style="background:#fff;padding:var(--space-6);border-radius:var(--radius-md);display:grid;place-items:center">
-          <img src="assets/3shamrocks_black.png" alt="incorrect usage" style="height:40px;opacity:.92">
+        <div class="dd__tag">✕ Don’t — boxed, circled, shrunk, recoloured or faked</div>
+        <div style="display:grid;place-items:center;gap:var(--space-4);padding:var(--space-5) 0">
+          <span style="display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#1f2c3e;overflow:hidden" title="never cram the logo into a frame"><img src="assets/3shamrocks.png" alt="incorrect — logo crammed into a circle frame" style="width:150px;max-width:none"></span>
+          <img src="assets/3shamrocks_black.png" alt="incorrect — logo too small" style="height:11px">
         </div>
       </div>
     </div>
-    <div class="subhead">Monogram (app icon / avatar — no backing needed)</div>
+    <div class="subhead">Monogram — app icon · favicon · avatar (its own artwork, used large)</div>
     <div class="row">
-      <img src="assets/3S_logo.png" alt="3S monogram large" style="width:96px;border-radius:22px;box-shadow:var(--shadow-md)">
-      <img src="assets/3S_logo.png" alt="3S monogram medium" style="width:56px;border-radius:14px;box-shadow:var(--shadow-sm)">
-      <img src="assets/3S_logo.png" alt="3S monogram small" style="width:32px;border-radius:9px">
+      <img src="assets/3S_logo.png" alt="3S monogram large" style="width:104px;border-radius:24px;box-shadow:var(--shadow-md)">
+      <img src="assets/3S_logo.png" alt="3S monogram medium" style="width:64px;border-radius:15px;box-shadow:var(--shadow-sm)">
+      <img src="assets/3S_logo.png" alt="3S monogram small" style="width:40px;border-radius:10px">
     </div>
     <div class="subhead">Codified rules</div>
     <div class="code"><span class="c">/* logo */</span>
-Backing      <span class="v">#1f2c3e (dark grey) — always behind the wordmark</span>
+Versions     <span class="v">dark-navy (3shamrocks_black.png) on light · light (3shamrocks.png) on dark</span>
+Size         <span class="v">LARGE — give it presence. Min height 24px; below that, use the monogram</span>
 Clear space  <span class="v">≥ half the logo height on all sides</span>
-Min height   <span class="v">24px digital — below that, use the monogram</span>
-Never        <span class="v">recolour · stretch · rotate · add effects · place on busy imagery</span>
+Never        <span class="v">box · frame · circle · recolour · stretch · rotate · add effects · fabricate</span>
+Source       <span class="v">only the real files in Brand-Assets/ — never AI-generate the studio mark</span>
 
 <span class="c">/* legal */</span>
 Copyright    <span class="v">© 2026 3Shamrocks Studio. All rights reserved.</span>
@@ -138,7 +146,7 @@ Product ™    <span class="v">Trashure-Hunters™ · Shomergency™ · Milo™ 
     </div>
   </section>
 
-  <footer class="foot">3S Studio Brand Kit · v1.0 — © 2026 3Shamrocks Studio. All rights reserved.</footer>
+  <footer class="foot">3S Studio Brand Kit · v2.1 — © 2026 3Shamrocks Studio. All rights reserved.</footer>
 </main>
 
 <script src="app.js"></script>

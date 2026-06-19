@@ -6,7 +6,7 @@
 > halves that make that repeatable: the **studio's own identity**, and the
 > **brand→product framework** every product is built on.
 
-**Version 1.0 · © 2026 3Shamrocks Studio. All rights reserved.**
+**Version 2.1 · © 2026 3Shamrocks Studio. All rights reserved.**
 
 Live: the [Playbook](index.html) · the [Studio Brand Kit](studio.html) · the [Framework](framework.html).
 
@@ -128,7 +128,7 @@ not uniformity.
 2. **Author the Layer-1 block** — copy the knobs, set values, add `data-brand="x"` to the app root.
 3. **Assemble the UI** — build screens from shared component patterns; they inherit the brand automatically.
 4. **Generate the site** — same tokens drive the marketing site; product and site match by construction.
-5. **Verify & ship** — clear the accessibility baseline; place logo on dark backing; add the copyright line.
+5. **Verify & ship** — clear the accessibility baseline; place the logo large & unboxed (color version matched to the surface); add the copyright line.
 
 ---
 
@@ -146,10 +146,12 @@ Success / warning / danger / info each own a different hue. **Never** reuse one
 state's color for another, in any brand.
 
 ### Logo
-1. The 3Shamrocks **wordmark always sits on a dark-grey backing** (`#1f2c3e`). Never on white, photos, or a brand color.
-2. Clear space ≥ half the logo height. Minimum height 24px; below that, use the monogram.
-3. The **monogram** carries its own cosmic gradient — app icons, favicons, avatars; no backing needed.
-4. Never recolor, stretch, rotate, or add effects.
+1. The wordmark ships in **two real color versions** — dark-navy (`3shamrocks_black.png`) for light surfaces, light (`3shamrocks.png`) for dark. Pick the one that contrasts with the surface.
+2. Use it **LARGE** and give it room — clear space ≥ half the logo height. Minimum height 24px; below that, use the monogram.
+3. **Never box it.** No plate, chip, backing, badge or **circle frame** — the wordmark sits directly on the page.
+4. The **monogram** (`3S_logo.png`) carries its own cosmic gradient — app icons, favicons, avatars, used large; never cropped to a circle.
+5. **Never fabricate the studio logo.** The only source is the real files in `Brand-Assets/`. (Each *product* gets its own distinct logo — but the *studio* mark is a fixed asset, never AI-generated.)
+6. Never recolor, stretch, rotate, or add effects.
 
 ### Legal
 - Copyright, verbatim: **© 2026 3Shamrocks Studio. All rights reserved.**
@@ -168,7 +170,7 @@ state's color for another, in any brand.
 **Don't**
 - Force the studio's indigo/green onto every product.
 - Reuse one status color for two states.
-- Place the logo without its dark-grey backing.
+- Box, shrink, circle-frame, recolor or fabricate the studio logo.
 - Rewrite component CSS per product — re-theme via Layer 1 instead.
 
 ---
