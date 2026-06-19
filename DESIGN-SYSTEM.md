@@ -11,6 +11,13 @@ accessibility standard underneath.
 - **Companion docs:** [BRAND_BOOK.md](BRAND_BOOK.md) (brand & voice) · [GROK-PIPELINE.md](GROK-PIPELINE.md) (asset generation)
 - **Version:** 2.1 · © 2026 3Shamrocks Studio. All rights reserved.
 
+> **Status — starter, not gospel.** This locks the **core brand rules** (logos
+> large & never circle-boxed, the real 3S logo never faked, per-product theming)
+> and a **starter token set**. The full, canonical system is meant to **emerge
+> from shipped products** — **Ezra** is the first living template and will feed
+> the next reconciliation pass. Don't over-build this in the abstract; harvest it
+> from real product code.
+
 ---
 
 ## 1. How to consume it in a product

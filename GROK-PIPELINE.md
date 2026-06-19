@@ -9,6 +9,10 @@ the same way.
 > is a **fixed asset** — never generate it with Grok. Use the real files in
 > `Brand-Assets/`. Grok is for **product** assets and incidental art only.
 
+> **First consumer: Ezra.** This pipeline is product-agnostic — any build calls
+> the same script the same way. The Ezra build is the first to use it; copy the
+> §2 contract into each new product as it spins up.
+
 ---
 
 ## 0. Status — verified 2026-06-19
