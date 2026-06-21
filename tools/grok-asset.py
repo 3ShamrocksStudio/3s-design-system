@@ -34,7 +34,9 @@ EXIT CODES
 import argparse, base64, json, os, ssl, sys, urllib.request, urllib.error
 
 API_URL = "https://api.x.ai/v1/images/generations"
-DEFAULT_MODEL = "grok-2-image"
+# 2026-06-21: xAI deprecated grok-2-image. Current image models on the team:
+#   grok-imagine-image  ·  grok-imagine-image-quality (premium)
+DEFAULT_MODEL = "grok-imagine-image-quality"
 DEFAULT_SECRETS = os.path.expanduser("~/Desktop/3S Projects/3S-SECRETS.env")
 
 # On-brand prompt scaffolds. The product passes its own brand description; the
