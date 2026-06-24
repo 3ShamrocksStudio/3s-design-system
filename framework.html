@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/3S_logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Baloo+2:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Sora:wght@400;600;700&family=Quicksand:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;700;800&family=Assistant:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Baloo+2:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Sora:wght@400;600;700&family=Quicksand:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="brands.css">
 <link rel="stylesheet" href="components.css">
@@ -25,8 +25,10 @@
     <a href="index.html">Playbook</a>
     <a href="studio.html">Studio Brand</a>
     <a href="framework.html" class="is-active">Framework</a>
+    <a href="compliance.html">Compliance</a>
   </nav>
   <div class="top__ctl">
+    <span style="font-family:var(--font-mono);font-size:var(--text-xs);font-weight:700;color:var(--accent-text);background:var(--accent-soft);padding:3px 9px;border-radius:var(--radius-pill)">v3.0</span>
     <div class="seg" role="tablist" aria-label="Color mode">
       <button id="mLight" aria-selected="true" onclick="setMode('light')">☀︎ Light</button>
       <button id="mDark" aria-selected="false" onclick="setMode('dark')">☾ Dark</button>
@@ -57,6 +59,7 @@
         <button class="bdot" aria-pressed="false" title="Shomergency"      onclick="setBrand('shomer',this)"   style="background:#2350a8"></button>
         <button class="bdot" aria-pressed="false" title="Milo"             onclick="setBrand('milo',this)"     style="background:#ef6440"></button>
         <button class="bdot" aria-pressed="false" title="J8NIX"            onclick="setBrand('j8nix',this)"    style="background:#d4920f"></button>
+        <button class="bdot" aria-pressed="false" title="Fairent · הוגן"  onclick="setBrand('fairent',this)"  style="background:#312783"></button>
       </div>
     </div>
 
@@ -193,7 +196,7 @@ Product names take ™ on prominent use.</div></div>
     </div>
   </section>
 
-  <footer class="foot">Brand → Product Framework · v2.1 — © 2026 3Shamrocks Studio. All rights reserved.</footer>
+  <footer class="foot">Brand → Product Framework · v3.0 — © 2026 3Shamrocks Studio. All rights reserved.</footer>
 </main>
 
 <script src="app.js"></script>

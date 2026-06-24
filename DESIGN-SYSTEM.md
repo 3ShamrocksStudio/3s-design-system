@@ -9,14 +9,16 @@ accessibility standard underneath.
 - **Live style guide:** <https://3shamrocksstudio.github.io/3s-design-system/> · returns `200` ✓
 - **Repo:** `github.com/3ShamrocksStudio/3s-design-system`
 - **Companion docs:** [BRAND_BOOK.md](BRAND_BOOK.md) (brand & voice) · [GROK-PIPELINE.md](GROK-PIPELINE.md) (asset generation)
-- **Version:** 2.1 · © 2026 3Shamrocks Studio. All rights reserved.
+- **Enforcement set (v3.0):** [RULES.md](RULES.md) (hard rules) · [COMPLIANCE.md](COMPLIANCE.md) (the gate) · [INTEGRATION.md](INTEGRATION.md) (adopt it) · [`tools/ds-audit.py`](tools/ds-audit.py) (auditor) · [compliance.html](https://3shamrocksstudio.github.io/3s-design-system/compliance.html) (live) · [SHOMER-AUDIT.md](SHOMER-AUDIT.md) · [CHANGELOG.md](CHANGELOG.md)
+- **Version:** 3.0 · LOCKED CANONICAL · © 2026 3Shamrocks Studio. All rights reserved.
 
-> **Status — starter, not gospel.** This locks the **core brand rules** (logos
-> large & never circle-boxed, the real 3S logo never faked, per-product theming)
-> and a **starter token set**. The full, canonical system is meant to **emerge
-> from shipped products** — **Ezra** is the first living template and will feed
-> the next reconciliation pass. Don't over-build this in the abstract; harvest it
-> from real product code.
+> **Status — locked & enforced (v3.0).** The token architecture, components, and
+> rules are now a **versioned, provably-inherited source of truth**: every product
+> passes the [compliance gate](COMPLIANCE.md) (run [`ds-audit.py`](tools/ds-audit.py))
+> before it's "done." This stays a **method, not one imposed look** — each product
+> still themes the system into its own world. The system keeps **growing from shipped
+> products** (Ezra, the next template), but additions are now tracked in
+> [CHANGELOG.md](CHANGELOG.md), not improvised.
 
 ---
 
@@ -111,9 +113,12 @@ Each is remapped automatically for `[data-mode="dark"]`.
 | **Shomergency™** | Sora · Inter · Heebo | sharp · crisp | authority-navy + signal-gold, cool steel |
 | **Milo™** | Quicksand · Nunito | pillowy · gentle | warm peach + sage, cream neutrals |
 | **J8NIX™** | Oswald · Inter | razor · snappy | electric gold + crimson, charcoal |
+| **Fairent · הוגן** | Heebo · Assistant | rounded · calm | justice-indigo + fair-green + gold, RTL (real `.ai` colours) |
 
-Same `components.css`, five unmistakably different worlds. Toggle them live on the
+Same `components.css`, six unmistakably different worlds. Toggle them live on the
 [Framework page](https://3shamrocksstudio.github.io/3s-design-system/framework.html).
+**Fairent** and **Shomergency** are the two worked examples mapping a real product
+palette onto the semantic roles (see [INTEGRATION.md](INTEGRATION.md)).
 
 ---
 

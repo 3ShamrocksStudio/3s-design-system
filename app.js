@@ -7,7 +7,8 @@
     { id: "trashure", name: "Trashure-Hunters", tag: "playful · round",      pname: "Treasure Map" },
     { id: "shomer",   name: "Shomergency",      tag: "civic · sharp",        pname: "Guardian Alert" },
     { id: "milo",     name: "Milo",             tag: "soft · pillowy",       pname: "Milo's Day" },
-    { id: "j8nix",    name: "J8NIX",            tag: "premium · bold",       pname: "High Roller" }
+    { id: "j8nix",    name: "J8NIX",            tag: "premium · bold",       pname: "High Roller" },
+    { id: "fairent",  name: "Fairent · הוגן",   tag: "trust · rounded",      pname: "שכר הוגן" }
   ];
 
   /* ---- page color mode ---- */

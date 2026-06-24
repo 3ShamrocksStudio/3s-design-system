@@ -1,5 +1,9 @@
 /* ============================================================================
    3SHAMROCKS STUDIO — TOKEN ARCHITECTURE  (the framework, not a fixed look)
+   v3.0 · LOCKED CANONICAL · © 2026 3Shamrocks Studio. All rights reserved.
+   Change policy: this contract is versioned. Adding a token or a [data-brand]
+   block is a minor bump; renaming/removing a Layer-2 semantic token is a MAJOR
+   bump and requires updating every product. See CHANGELOG.md + COMPLIANCE.md.
    ----------------------------------------------------------------------------
    This file is the studio's ENGINEERING STANDARD. It does NOT impose a palette.
    It defines the *structure* every 3S product shares, and the *knobs* each
@@ -148,6 +152,12 @@
   --warning: #f59e0b; --warning-bg: #fef3c7; --warning-fg: #b45309;
   --danger:  #e5484d; --danger-bg:  #fee2e2; --danger-fg:  #c4373c;
   --info:    #3b82f6; --info-bg:    #dbeafe; --info-fg:    #2563eb;
+
+  /* role aliases (the studio's role vocabulary) — safe≡success, caution≡warning.
+     Lazy substitution means these track any [data-mode]/[data-brand] override of
+     the underlying state automatically. Reference whichever name reads clearest. */
+  --safe: var(--success); --safe-bg: var(--success-bg); --safe-fg: var(--success-fg);
+  --caution: var(--warning); --caution-bg: var(--warning-bg); --caution-fg: var(--warning-fg);
 }
 
 [data-mode="dark"] {

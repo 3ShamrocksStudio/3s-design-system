@@ -33,7 +33,7 @@
   /* signature: tropical teal */
   --signature-400:#2dd4bf; --signature-500:#14b8a6; --signature-600:#0d9488;
   --brand-gradient: linear-gradient(120deg,#ffc14d 0%,#ef8f12 45%,#0d9488 100%);
-  --brand-contrast:#3a2208;
+  --brand-contrast:#301a06;   /* darkened to clear AA on the gold accent (4.9:1) */
 
   --tint:#0e6b6b; --tint-amt:11%;       /* sandy-teal neutrals */
   --radius-unit:17px;                    /* round, friendly */
@@ -84,7 +84,7 @@
 
   /* hero hue: warm peach-coral */
   --brand-50:#fff1ec; --brand-100:#ffded3; --brand-200:#ffc1ad; --brand-300:#ff9e80;
-  --brand-400:#fa7f5c; --brand-500:#ef6440; --brand-600:#d44b2c; --brand-700:#ad3a23;
+  --brand-400:#fa7f5c; --brand-500:#ef6440; --brand-600:#cf4324; --brand-700:#ad3a23;
   --brand-800:#83301f; --brand-900:#5c241a; --brand-950:#3a160f;
   /* signature: soft sage */
   --signature-400:#9ecf9e; --signature-500:#7bb37b; --signature-600:#5c925c;
@@ -125,3 +125,42 @@
   --shadow-strength:1.4;                 /* dramatic depth */
 }
 [data-brand="j8nix"][data-mode="dark"] { --tint:#3a2c1c; --tint-amt:16%; }
+
+/* ============================================================================
+   FAIRENT™ · הוגן  —  Israel-first rent-fairness, Hebrew/RTL
+   World: trustworthy deep indigo · fair-green signature · gold "scales" accent
+   Soft rounded · calm motion · cool violet neutrals · Heebo + Assistant
+   ----------------------------------------------------------------------------
+   Worked example mapping the product's REAL .ai palette onto the semantic roles.
+   Source of truth: Fairent/index.html token block (verified, not invented).
+   ============================================================================ */
+[data-brand="fairent"] {
+  --font-display: "Heebo", system-ui, sans-serif;
+  --font-body: "Assistant", "Heebo", system-ui, sans-serif;
+  --font-hebrew: "Heebo", "Assistant", sans-serif;
+  --display-weight: 700;
+  --display-tracking: -.01em;
+
+  /* hero hue: justice indigo (the real Fairent brand ramp) */
+  --brand-50:#efedfa; --brand-100:#ddd9f4; --brand-200:#b8b2e8; --brand-300:#8a82d8;
+  --brand-400:#5a4fc0; --brand-500:#3f33a0; --brand-600:#312783; --brand-700:#2a2070;
+  --brand-800:#241a63; --brand-900:#1c1450; --brand-950:#140d3b;
+  /* signature: fair-green ("the home") */
+  --signature-400:#a8d233; --signature-500:#95c11f; --signature-600:#789a18;
+  --brand-gradient: linear-gradient(135deg,#312783 0%,#241a63 55%,#3f33a0 100%);
+  --brand-contrast:#ffffff;
+
+  --tint:#312783; --tint-amt:8%;         /* cool violet-tinted neutrals */
+  --radius-unit:11px;                    /* soft rounded (sm 11 · md 16 · lg 25) */
+  --dur-scale:1.05;                      /* calm, trustworthy */
+  --shadow-color: 9 26 33;               /* teal-tinted elevation */
+
+  /* civic fairness scale mapped onto the semantic state roles */
+  --success:#5e8c14; --success-fg:#4a6f10;   /* "fair" */
+  --warning:#b07706; --warning-fg:#8a5e05;   /* "warn" */
+  --danger:#cc2f3a;  --danger-fg:#a51f29;    /* "alert" */
+  --info:#3f33a0;    --info-fg:#2a2070;       /* brand-keyed info */
+}
+/* In dark mode Fairent lives in a deep-indigo world and promotes green to accent */
+[data-brand="fairent"][data-mode="dark"],
+[data-brand="fairent"] [data-mode="dark"] { --tint:#241a63; --tint-amt:20%; }

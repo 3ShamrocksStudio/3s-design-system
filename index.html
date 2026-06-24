@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/3S_logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Baloo+2:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Sora:wght@400;600;700&family=Quicksand:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;700;800&family=Assistant:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Baloo+2:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Sora:wght@400;600;700&family=Quicksand:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="brands.css">
 <link rel="stylesheet" href="components.css">
@@ -25,8 +25,10 @@
     <a href="index.html" class="is-active">Playbook</a>
     <a href="studio.html">Studio Brand</a>
     <a href="framework.html">Framework</a>
+    <a href="compliance.html">Compliance</a>
   </nav>
   <div class="top__ctl">
+    <span style="font-family:var(--font-mono);font-size:var(--text-xs);font-weight:700;color:var(--accent-text);background:var(--accent-soft);padding:3px 9px;border-radius:var(--radius-pill)">v3.0</span>
     <div class="seg" role="tablist" aria-label="Color mode">
       <button id="mLight" aria-selected="true" onclick="setMode('light')">☀︎ Light</button>
       <button id="mDark" aria-selected="false" onclick="setMode('dark')">☾ Dark</button>
@@ -50,12 +52,12 @@
 
 <main class="doc">
 
-  <!-- TWO DELIVERABLES -->
+  <!-- DELIVERABLES -->
   <section class="sec">
     <div class="eyebrow">What this is</div>
-    <h2>Two things, one repo</h2>
-    <p class="lead">The studio needs its own identity, and a repeatable way to give every product a fresh one. So this splits cleanly in two.</p>
-    <div class="grid grid--2">
+    <h2>An identity, a method, and a gate</h2>
+    <p class="lead">The studio needs its own identity, a repeatable way to give every product a fresh one — and proof that every product actually inherits it. Three parts, one repo.</p>
+    <div class="grid grid--3">
       <a class="deliv" href="studio.html">
         <div class="deliv__no">01 · Identity</div>
         <h3>3S Studio Brand Kit</h3>
@@ -67,6 +69,12 @@
         <h3>Brand → Product Framework</h3>
         <p>The reusable, theme-able token architecture and process. Not a fixed look — a set of knobs (color, type, radius, motion) that each product re-themes, the shared component patterns, the accessibility baseline, the logo &amp; copyright rules, and a documented recipe for spinning up a new product brand and generating its UI + site.</p>
         <span class="deliv__go">Open the framework →</span>
+      </a>
+      <a class="deliv" href="compliance.html">
+        <div class="deliv__no">03 · Enforcement</div>
+        <h3>Compliance &amp; the gate</h3>
+        <p>What makes it a <em>source of truth</em>, not a suggestion: a one-page checklist, a live in-browser auditor (and a CI-ready <code>ds-audit.py</code>), the measured WCAG-AA table, and the gallery proving how each product applies the same system. Strict, versioned, enforced.</p>
+        <span class="deliv__go">Open compliance →</span>
       </a>
     </div>
   </section>
@@ -90,7 +98,7 @@
     <h2>Same components. Different worlds.</h2>
     <p class="lead">Every frame below is the <em>identical</em> mini-app — same HTML, same component patterns. Only the Layer-1 brand differs. Notice how color, typeface, corner radius and weight all shift together. Toggle light/dark up top; the worlds follow.</p>
     <div class="worlds" id="worlds"></div>
-    <p class="cap" style="margin-top:var(--space-5)">data-brand="trashure | shomer | milo | j8nix" — one attribute re-themes the whole frame.</p>
+    <p class="cap" style="margin-top:var(--space-5)">data-brand="trashure | shomer | milo | j8nix | fairent" — one attribute re-themes the whole frame.</p>
   </section>
 
   <!-- SPIN UP TEASER -->
@@ -113,7 +121,7 @@
   </section>
 
   <footer class="foot">
-    3Shamrocks Studio — Brand &amp; Product Playbook · v2.1<br>
+    3Shamrocks Studio — Brand &amp; Product Playbook · v3.0<br>
     © 2026 3Shamrocks Studio. All rights reserved.
   </footer>
 </main>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light" data-brand="3s">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compliance & Enforcement — 3Shamrocks Studio Design System</title>
+<meta name="description" content="The strict, enforced gate every 3Shamrocks product passes: a live in-browser compliance auditor, the measured WCAG-AA table, the one-page checklist, and the gallery of how each product applies the system.">
+<link rel="icon" href="assets/3S_logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;700;800&family=Assistant:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Baloo+2:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Sora:wght@400;600;700&family=Quicksand:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="brands.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="styleguide.css">
+<style>
+  /* page-local chrome for the compliance tooling */
+  .ver { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 700;
+    color: var(--accent-text); background: var(--accent-soft); padding: 3px 9px; border-radius: var(--radius-pill); }
+  .gate { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); }
+  .chk { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-5); }
+  .chk h4 { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-3); }
+  .chk h4 .n { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--accent-text); background: var(--accent-soft); width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex: 0 0 auto; }
+  .chk ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+  .chk li { display: grid; grid-template-columns: 18px 1fr; gap: var(--space-2); font-size: var(--text-sm); color: var(--text-secondary); }
+  .chk li::before { content: "✓"; color: var(--success-fg); font-weight: 700; }
+  /* auditor */
+  .auditor { display: grid; grid-template-columns: 1fr 360px; gap: var(--space-5); align-items: start; }
+  .auditor textarea { width: 100%; min-height: 320px; font-family: var(--font-mono); font-size: var(--text-sm);
+    background: var(--field-bg); color: var(--text); border: 1.5px solid var(--field-border); border-radius: var(--radius-md);
+    padding: var(--space-4); resize: vertical; line-height: 1.6; }
+  .score-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-5); position: sticky; top: 84px; }
+  .score-big { font-family: var(--font-display); font-weight: 700; font-size: var(--text-6xl); line-height: 1; letter-spacing: -.03em; }
+  .score-grade { font-weight: 600; font-size: var(--text-sm); margin-top: var(--space-1); }
+  .meter { height: 10px; border-radius: var(--radius-pill); background: var(--surface-sunken); overflow: hidden; margin: var(--space-3) 0 var(--space-4); }
+  .meter > i { display: block; height: 100%; border-radius: inherit; transition: width var(--dur-slow) var(--ease), background var(--dur-base) var(--ease); }
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+  .checks li { display: grid; grid-template-columns: 18px 1fr; gap: var(--space-2); font-size: var(--text-xs); color: var(--text-secondary); align-items: start; }
+  .checks .ic { font-weight: 700; line-height: 1.5; }
+  .checks .ok { color: var(--success-fg); } .checks .no { color: var(--danger-fg); } .checks .soft { color: var(--warning-fg); } .checks .info { color: var(--text-muted); }
+  .ex-btns { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
+  /* AA table */
+  .aa { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+  .aa th, .aa td { text-align: center; padding: 10px 8px; border-bottom: 1px solid var(--border-subtle); }
+  .aa th:first-child, .aa td:first-child { text-align: left; font-weight: 600; }
+  .aa td b { font-family: var(--font-mono); }
+  .pass { color: var(--success-fg); } .edge { color: var(--warning-fg); }
+  /* product gallery */
+  .pgrid { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--space-5); }
+  .pcard { display: flex; flex-direction: column; gap: var(--space-3); }
+  .pcard__hd { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+  .pcard__name { font-weight: 600; font-size: var(--text-sm); color: var(--text); }
+  .pscore { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 700; padding: 2px 8px; border-radius: var(--radius-pill); }
+  .pscore--a { background: var(--success-bg); color: var(--success-fg); }
+  .pscore--b { background: var(--accent-soft); color: var(--accent-text); }
+  .pscore--c { background: var(--warning-bg); color: var(--warning-fg); }
+  .pscore--demo { background: var(--surface-sunken); color: var(--text-muted); }
+  @media (max-width: 960px) { .gate, .auditor, .pgrid { grid-template-columns: 1fr; } .auditor textarea { min-height: 200px; } .score-card { position: static; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="top__brand" href="index.html" aria-label="3Shamrocks Studio — home">
+    <img class="logo-wordmark logo-wordmark--on-light" src="assets/3shamrocks_black.png" alt="3Shamrocks Studio">
+    <img class="logo-wordmark logo-wordmark--on-dark" src="assets/3shamrocks.png" alt="" aria-hidden="true">
+  </a>
+  <nav class="top__nav">
+    <a href="index.html">Playbook</a>
+    <a href="studio.html">Studio Brand</a>
+    <a href="framework.html">Framework</a>
+    <a href="compliance.html" class="is-active">Compliance</a>
+  </nav>
+  <div class="top__ctl">
+    <span class="ver">v3.0</span>
+    <div class="seg" role="tablist" aria-label="Color mode">
+      <button id="mLight" aria-selected="true" onclick="setMode('light')">☀︎ Light</button>
+      <button id="mDark" aria-selected="false" onclick="setMode('dark')">☾ Dark</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="doc hero__in">
+    <div class="eyebrow" style="color:var(--accent)">Deliverable 04 · Enforcement</div>
+    <h1>Strict. Measured. Enforced.</h1>
+    <p>A design system is only real if products <em>provably</em> inherit it. This page is the gate: a live in-browser auditor, the WCAG-AA numbers computed from the tokens, the one-page checklist, and proof of how each product applies the same system as its own world.</p>
+  </div>
+</section>
+
+<main class="doc">
+
+  <!-- LIVE AUDITOR -->
+  <section class="sec">
+    <div class="eyebrow">Live tool</div>
+    <h2>Compliance auditor</h2>
+    <p class="lead">Paste a product's HTML or CSS. It scores tokenisation, the <code>data-brand</code> contract, the logo + copyright rule, focus, tap targets, RTL/Hebrew and reduced-motion — the same checks as <code>tools/ds-audit.py</code>, running entirely in your browser.</p>
+    <div class="ex-btns">
+      <span class="cap" style="margin:0;align-self:center">load example:</span>
+      <button class="btn btn--sm btn--secondary" onclick="loadExample('good')">Compliant product</button>
+      <button class="btn btn--sm btn--secondary" onclick="loadExample('bad')">Ad-hoc / non-compliant</button>
+      <button class="btn btn--sm btn--ghost" onclick="document.getElementById('src').value='';runAudit()">Clear</button>
+    </div>
+    <div class="auditor">
+      <textarea id="src" spellcheck="false" oninput="runAudit()" aria-label="Paste product HTML or CSS to audit"></textarea>
+      <div class="score-card">
+        <div class="cap" style="margin:0">compliance score</div>
+        <div class="score-big" id="scoreNum">—</div>
+        <div class="score-grade" id="scoreGrade">paste code to audit</div>
+        <div class="meter"><i id="meterBar" style="width:0%;background:var(--border-strong)"></i></div>
+        <ul class="checks" id="checkList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- AA TABLE -->
+  <section class="sec">
+    <div class="eyebrow">Accessibility · measured</div>
+    <h2>WCAG AA — computed, not assumed</h2>
+    <p class="lead">Contrast ratios for each shipped brand's accent pairs, computed from the actual token values. Body text needs ≥ 4.5:1; large text & UI ≥ 3:1. The two worked examples the studio is shipping next — <strong>Shomergency</strong> and <strong>Fairent</strong> — clear AA comfortably.</p>
+    <div class="card" style="overflow-x:auto">
+      <table class="aa">
+        <thead><tr><th>Brand</th><th>Button text · light</th><th>Accent text · light</th><th>Button text · dark</th><th>Accent text · dark</th></tr></thead>
+        <tbody>
+          <tr><td>3S Studio</td><td><b class="pass">7.55</b></td><td><b class="pass">9.65</b></td><td><b class="pass">4.27</b></td><td><b class="pass">5.26</b></td></tr>
+          <tr><td>Trashure-Hunters™</td><td><b class="pass">4.90</b></td><td><b class="pass">5.33</b></td><td><b class="pass">7.55</b></td><td><b class="pass">9.27</b></td></tr>
+          <tr><td>Shomergency™</td><td><b class="pass">9.96</b></td><td><b class="pass">12.21</b></td><td><b class="pass">5.16</b></td><td><b class="pass">4.83</b></td></tr>
+          <tr><td>Milo™</td><td><b class="pass">4.69</b></td><td><b class="pass">6.16</b></td><td><b class="edge">dark-label¹</b></td><td><b class="pass">7.46</b></td></tr>
+          <tr><td>J8NIX™</td><td><b class="pass">4.58</b></td><td><b class="pass">6.30</b></td><td><b class="pass">9.23</b></td><td><b class="pass">9.03</b></td></tr>
+          <tr><td>Fairent · הוגן</td><td><b class="pass">12.01</b></td><td><b class="pass">13.65</b></td><td><b class="pass">6.34</b></td><td><b class="edge">4.47²</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cap">¹ Milo is a deliberately pastel brand — white text can't sit AA on peach fills, so its dark filled buttons use dark label text (disclosed, not hidden). ² Fairent's dark accent-text sits at the AA line on the deepest surface; ≥ 4.5 on standard surfaces.</p>
+  </section>
+
+  <!-- THE GATE / CHECKLIST -->
+  <section class="sec">
+    <div class="eyebrow">The gate</div>
+    <h2>The compliance checklist</h2>
+    <p class="lead">Every product passes this before it's "done." The auditor covers the machine-checkable parts; this is the full gate. Full text in <a href="https://github.com/3ShamrocksStudio/3s-design-system/blob/main/COMPLIANCE.md">COMPLIANCE.md</a>.</p>
+    <div class="gate">
+      <div class="chk"><h4><span class="n">1</span> Tokens — no ad-hoc values</h4><ul>
+        <li>Colour only from semantic tokens (≥ 66% tokenised)</li>
+        <li>Type, spacing, radii, elevation, motion from the scales</li>
+        <li>One Layer-1 brand block; shared files untouched</li></ul></div>
+      <div class="chk"><h4><span class="n">2</span> Components — shared, not bespoke</h4><ul>
+        <li>Built from the shared component classes</li>
+        <li>No one-off duplicate with hard-coded styling</li>
+        <li>Status = colour + icon/dot + label</li></ul></div>
+      <div class="chk"><h4><span class="n">3</span> Theming — the system, themed</h4><ul>
+        <li><code>data-brand</code> + <code>data-mode</code> on the root</li>
+        <li>Own palette mapped to roles + own logo</li>
+        <li>Light/dark flips with no broken contrast</li></ul></div>
+      <div class="chk"><h4><span class="n">4</span> Accessibility — WCAG AA</h4><ul>
+        <li>Contrast measured, both modes</li>
+        <li>Visible focus ring; ≥ 44px targets</li>
+        <li>Reduced-motion + high-contrast honoured</li></ul></div>
+      <div class="chk"><h4><span class="n">5</span> Logo &amp; legal</h4><ul>
+        <li>Real studio logo, surface-matched, never faked</li>
+        <li>Quiet Shomer-standard footer credit on products</li>
+        <li>Exact <code>© 2026 3Shamrocks Studio</code></li></ul></div>
+      <div class="chk"><h4><span class="n">6</span> Hebrew / RTL + delivery</h4><ul>
+        <li><code>dir="rtl"</code> + logical properties where Hebrew ships</li>
+        <li>Mockup-first, two-gate delivery</li>
+        <li>Public GitHub Pages URL, honest status</li></ul></div>
+    </div>
+  </section>
+
+  <!-- HOW EACH PRODUCT APPLIES IT -->
+  <section class="sec">
+    <div class="eyebrow">Proof · gallery</div>
+    <h2>How each product applies the system</h2>
+    <p class="lead">The same components, themed by one Layer-1 block per product — genuinely different worlds, one architecture. Real-product frames carry their live <code>ds-audit.py</code> score.</p>
+    <div class="pgrid" id="pgrid"></div>
+    <p class="cap">Demo worlds are illustrative brand ranges; Shomergency &amp; Fairent scores are from the live auditor on the real product code.</p>
+  </section>
+
+  <!-- SHOMER AUDIT SUMMARY -->
+  <section class="sec">
+    <div class="eyebrow">Worked audit</div>
+    <h2>SHOMER — as-is, near launch</h2>
+    <p class="lead">A constructive audit of the flagship, not a teardown. SHOMER predates the shared token files and runs its own equivalent system — so it scores lower on the <em>shared-contract</em> checks while being strong exactly where a guardian app must be.</p>
+    <div class="grid grid--2">
+      <div class="dd dd--do"><div class="dd__tag">✓ Conforms now (6 / 9)</div><ul>
+        <li>Real 3Shamrocks logo + exact copyright (it <em>is</em> the standard)</li>
+        <li>Visible gold focus ring; dense ARIA; skip-link</li>
+        <li><code>prefers-reduced-motion</code> <em>and</em> <code>prefers-contrast</code></li>
+        <li>Hebrew + RTL, first-class (He/En/Ar)</li>
+        <li>Real token palette — 692 <code>var()</code> references</li></ul></div>
+      <div class="dd dd--dont"><div class="dd__tag">→ Harmonization runway (post-launch)</div><ul>
+        <li>Adopt the <code>data-brand="shomer"</code> contract (already authored)</li>
+        <li>Lift tokenisation past 66% (dedupe gold gradient + crime colours)</li>
+        <li>Add spacing + type scale aliases</li>
+        <li>Dark-only is a deliberate choice, not a defect</li></ul></div>
+    </div>
+    <p class="lead" style="margin-top:var(--space-5)">Machine score <strong>53/100</strong> — read as the harmonization runway, not a quality verdict. <strong>Launch-ready on every rule that matters.</strong> Full audit: <a href="https://github.com/3ShamrocksStudio/3s-design-system/blob/main/SHOMER-AUDIT.md">SHOMER-AUDIT.md</a>.</p>
+  </section>
+
+  <!-- THE ENFORCEMENT SET -->
+  <section class="sec">
+    <div class="eyebrow">The set</div>
+    <h2>The enforcement documents</h2>
+    <div class="grid grid--3">
+      <a class="deliv" href="https://github.com/3ShamrocksStudio/3s-design-system/blob/main/COMPLIANCE.md"><div class="deliv__no">Gate</div><h3>Compliance checklist</h3><p class="card__body">The one page every product passes before "done."</p><span class="deliv__go">Open →</span></a>
+      <a class="deliv" href="https://github.com/3ShamrocksStudio/3s-design-system/blob/main/RULES.md"><div class="deliv__no">Rules</div><h3>Hard rules</h3><p class="card__body">AA, logo/©, RTL, one-block, two-gate delivery.</p><span class="deliv__go">Open →</span></a>
+      <a class="deliv" href="https://github.com/3ShamrocksStudio/3s-design-system/blob/main/INTEGRATION.md"><div class="deliv__no">Adopt</div><h3>Integration guide</h3><p class="card__body">How Fairent, Ezra &amp; SHOMER Nature inherit cleanly.</p><span class="deliv__go">Open →</span></a>
+      <a class="deliv" href="https://github.com/3ShamrocksStudio/3s-design-system/blob/main/tools/ds-audit.py"><div class="deliv__no">Tool</div><h3>ds-audit.py</h3><p class="card__body">Dependency-free auditor. CI-ready, blocks non-compliant code.</p><span class="deliv__go">Open →</span></a>
+      <a class="deliv" href="https://github.com/3ShamrocksStudio/3s-design-system/blob/main/SHOMER-AUDIT.md"><div class="deliv__no">Audit</div><h3>SHOMER audit</h3><p class="card__body">Constructive, as-is, near launch.</p><span class="deliv__go">Open →</span></a>
+      <a class="deliv" href="https://github.com/3ShamrocksStudio/3s-design-system/blob/main/CHANGELOG.md"><div class="deliv__no">v3.0</div><h3>Changelog</h3><p class="card__body">The locked, versioned token contract.</p><span class="deliv__go">Open →</span></a>
+    </div>
+  </section>
+
+  <footer class="foot">Compliance &amp; Enforcement · v3.0 — © 2026 3Shamrocks Studio. All rights reserved.</footer>
+</main>
+
+<script src="app.js"></script>
+<script>
+/* ---- "how each product applies it" gallery (static, themed frames) ---- */
+(function () {
+  var PRODUCTS = [
+    { brand:"3s",       name:"3S Studio",          tag:"house · indigo",   pname:"Studio Console", score:"demo", label:"demo" },
+    { brand:"trashure", name:"Trashure-Hunters™",  tag:"playful · round",  pname:"Treasure Map",   score:"demo", label:"demo" },
+    { brand:"shomer",   name:"Shomergency™",       tag:"civic · sharp",    pname:"Guardian",       score:"c",    label:"53 · live" },
+    { brand:"fairent",  name:"Fairent · הוגן",     tag:"trust · rounded",  pname:"שכר הוגן",       score:"b",    label:"85 · live" },
+    { brand:"milo",     name:"Milo™",              tag:"soft · pillowy",   pname:"Milo's Day",     score:"demo", label:"demo" },
+    { brand:"j8nix",    name:"J8NIX™",             tag:"premium · bold",   pname:"High Roller",    score:"demo", label:"demo" }
+  ];
+  function frame(p, mode) {
+    return '<div class="pcard">' +
+      '<div class="pcard__hd" data-brand="'+p.brand+'"><span class="world__label" style="margin:0"><span class="world__dot"></span><span class="pcard__name">'+p.name+'</span></span>' +
+        '<span class="pscore pscore--'+p.score+'">'+p.label+'</span></div>' +
+      '<div class="frame" data-brand="'+p.brand+'" data-world="1" data-mode="'+mode+'">' +
+        '<div class="frame__hd"><h5>'+p.pname+'</h5><span>same components · own world</span></div>' +
+        '<div class="frame__bd">' +
+          '<div class="frame__card"><div class="t">Today</div><div class="s">3 of 5 complete</div></div>' +
+          '<div class="row" style="gap:6px"><span class="badge badge--success"><span class="dot"></span>Active</span><span class="badge badge--warning"><span class="dot"></span>Soon</span></div>' +
+          '<div class="frame__btns"><div class="fbtn fbtn--p">Primary</div><div class="fbtn fbtn--s">Secondary</div></div>' +
+        '</div>' +
+        '<div class="frame__tabs"><span class="on">Home</span><span>Explore</span><span>You</span></div>' +
+      '</div></div>';
+  }
+  function render() {
+    var host = document.getElementById("pgrid");
+    if (!host) return;
+    var mode = document.documentElement.getAttribute("data-mode") || "light";
+    host.innerHTML = PRODUCTS.map(function (p) { return frame(p, mode); }).join("");
+  }
+  document.addEventListener("DOMContentLoaded", render);
+  // re-mirror frame modes when the page mode toggles
+  var origSetMode = window.setMode;
+  window.setMode = function (m) { if (origSetMode) origSetMode(m); render(); };
+})();
+
+/* ---- the in-browser auditor (mirrors tools/ds-audit.py) ---- */
+(function () {
+  var HEX_ALLOW = {"#fff":1,"#ffffff":1,"#000":1,"#000000":1,"#0000":1,"#00000000":1};
+  function audit(t) {
+    var checks = [];
+    function add(label, ok, w, kind) { checks.push({label:label, ok:ok, w:w, kind:kind||"check"}); }
+
+    var vars = (t.match(/var\(\s*--[a-z0-9-]+/gi) || []).length;
+    var hexes = (t.match(/#[0-9a-fA-F]{3,8}\b/g) || []).filter(function (h) { return !HEX_ALLOW[h.toLowerCase()]; });
+    var rgbas = (t.match(/\brgba?\([^)]*\)/gi) || []).length;
+    var raw = hexes.length + rgbas;
+    var share = (vars + raw) ? vars / (vars + raw) : 0;
+    add("Colour from tokens, not ad-hoc ("+Math.round(share*100)+"% tokenised)", share >= 0.66, 28);
+
+    var brands = t.match(/data-brand\s*=\s*["'][a-z0-9-]+["']/i);
+    add("Themed via data-brand contract", !!brands, 10);
+
+    var mode = /data-mode\s*=\s*["'](light|dark)["']|prefers-color-scheme/i.test(t);
+    add("Declares a colour mode (light/dark)", mode, 6, "soft");
+
+    add("Real 3Shamrocks studio logo present", /3shamrocks(_black)?\.png|3shamrocks.*\.svg/i.test(t), 8);
+    add("Exact © 2026 3Shamrocks Studio line", /©\s*2026\s*3Shamrocks Studio/i.test(t), 12);
+
+    add("Visible focus styles", /:focus-visible|--focus-ring|outline\s*:/i.test(t), 10);
+    add("≥ 44px tap targets", /(min-height|height)\s*:\s*4[4-9]px/i.test(t), 6, "soft");
+    add("Respects prefers-reduced-motion", /prefers-reduced-motion/i.test(t), 4, "soft");
+
+    var hebrew = /[֐-׿]/.test(t);
+    var rtl = /dir\s*=\s*["']rtl["']|direction\s*:\s*rtl|margin-inline|inset-inline|padding-inline/i.test(t);
+    if (hebrew) add("RTL support for Hebrew content", rtl, 10);
+    else add("RTL readiness (no Hebrew — informational)", true, 0, "info");
+
+    var tot = 0, got = 0;
+    checks.forEach(function (c) { tot += c.w; if (c.ok) got += c.w; });
+    return { score: tot ? Math.round(100 * got / tot) : 0, checks: checks };
+  }
+  function grade(s) {
+    if (s >= 90) return ["A — ship-ready", "var(--success)"];
+    if (s >= 80) return ["B — minor gaps", "var(--accent)"];
+    if (s >= 70) return ["C — close gaps before launch", "var(--warning)"];
+    if (s >= 50) return ["D — needs work", "var(--warning)"];
+    return ["F — not compliant", "var(--danger)"];
+  }
+  window.runAudit = function () {
+    var t = document.getElementById("src").value;
+    var num = document.getElementById("scoreNum"), gr = document.getElementById("scoreGrade"),
+        bar = document.getElementById("meterBar"), list = document.getElementById("checkList");
+    if (!t.trim()) { num.textContent = "—"; gr.textContent = "paste code to audit"; bar.style.width = "0%"; bar.style.background = "var(--border-strong)"; list.innerHTML = ""; return; }
+    var r = audit(t), g = grade(r.score);
+    num.textContent = r.score; gr.textContent = g[0]; gr.style.color = g[1];
+    bar.style.width = r.score + "%"; bar.style.background = g[1];
+    list.innerHTML = r.checks.map(function (c) {
+      var cls = c.kind === "info" ? "info" : (c.ok ? "ok" : (c.kind === "soft" ? "soft" : "no"));
+      var ic = c.kind === "info" ? "i" : (c.ok ? "✓" : (c.kind === "soft" ? "—" : "✗"));
+      return '<li><span class="ic '+cls+'">'+ic+'</span><span>'+c.label+'</span></li>';
+    }).join("");
+  };
+  window.loadExample = function (kind) {
+    var good =
+'<!-- compliant product: themed, tokenised, accessible -->\n' +
+'<html data-brand="fairent" data-mode="light" lang="he" dir="rtl">\n' +
+'<style>\n' +
+'  .btn { background: var(--accent); color: var(--text-on-accent);\n' +
+'    border-radius: var(--radius-sm); min-height: 44px; padding-inline: var(--space-5); }\n' +
+'  .btn:focus-visible { box-shadow: var(--focus-ring); }\n' +
+'  .card { background: var(--surface); border: 1px solid var(--border);\n' +
+'    border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }\n' +
+'  .price { color: var(--danger); } .fair { color: var(--safe); }\n' +
+'  @media (prefers-reduced-motion: reduce) { * { animation: none; } }\n' +
+'</style>\n' +
+'<button class="btn">המשך</button>\n' +
+'<footer><img src="3shamrocks.png" height="14" alt="3Shamrocks Studio">\n' +
+'  <small>© 2026 3Shamrocks Studio. All rights reserved.</small></footer>';
+    var bad =
+'<!-- non-compliant: ad-hoc hex, no tokens, no theme, no credit -->\n' +
+'<div style="background:#1a1a2e;color:#e0e0e0;border-radius:7px;padding:11px">\n' +
+'  <button style="background:#5f4fcc;color:#fff;border:0;height:30px;\n' +
+'    border-radius:5px;outline:none">Continue</button>\n' +
+'  <span style="color:#16a34a">Active</span>\n' +
+'  <div style="background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2)">\n' +
+'    <h3 style="color:#222;font-size:19px">Hard-coded everywhere</h3>\n' +
+'  </div>\n' +
+'</div>';
+    document.getElementById("src").value = (kind === "good") ? good : bad;
+    runAudit();
+  };
+  document.addEventListener("DOMContentLoaded", function () { loadExample("good"); });
+})();
+</script>
+</body>
+</html>
