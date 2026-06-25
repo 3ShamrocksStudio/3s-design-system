@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3Shamrocks Studio — Figma channel</title>
+<meta name="description" content="The Figma channel of the 3Shamrocks Studio Design System. One source of truth in two synced channels — code and Figma — versioned together at v3.0. Native Figma variables, components and a library, rebuilt from the same tokens.">
+<link rel="icon" href="assets/3S_logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;700;800&family=Assistant:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Baloo+2:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Sora:wght@400;600;700&family=Quicksand:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="brands.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="styleguide.css">
+<style>
+  /* channel-page local chrome — reuses DS tokens only */
+  .chan { display:grid; grid-template-columns:1fr auto 1fr; gap:var(--space-4); align-items:stretch; margin-top:var(--space-5); }
+  .chan__node { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:var(--space-5); box-shadow:var(--shadow-sm); }
+  .chan__node h4 { margin:0 0 var(--space-2); }
+  .chan__node p { margin:0; font-size:var(--text-sm); }
+  .chan__sync { display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--accent-text); font-weight:var(--weight-bold); }
+  .chan__sync .ar { font-size:var(--text-3xl); line-height:1; }
+  .chan__sync small { font-family:var(--font-mono); font-size:var(--text-xs); color:var(--text-muted); margin-top:6px; }
+  .stepnum { display:flex; gap:var(--space-4); align-items:flex-start; padding:var(--space-4) 0; border-bottom:1px solid var(--border-subtle); }
+  .stepnum:last-child { border-bottom:0; }
+  .stepnum b { flex:0 0 36px; height:36px; display:grid; place-items:center; border-radius:50%; background:var(--accent-soft); color:var(--accent-text); font-family:var(--font-mono); }
+  .stepnum div { flex:1; } .stepnum h4 { margin:4px 0 4px; } .stepnum p { margin:0; font-size:var(--text-sm); }
+  code.k { background:var(--surface-sunken); border:1px solid var(--border); border-radius:var(--radius-xs); padding:1px 6px; font-family:var(--font-mono); font-size:.9em; }
+  @media (max-width:760px){ .chan { grid-template-columns:1fr; } .chan__sync .ar { transform:rotate(90deg); } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="top__brand" href="index.html" aria-label="3Shamrocks Studio — home">
+    <img class="logo-wordmark logo-wordmark--on-light" src="assets/3shamrocks_black.png" alt="3Shamrocks Studio">
+    <img class="logo-wordmark logo-wordmark--on-dark" src="assets/3shamrocks.png" alt="" aria-hidden="true">
+  </a>
+  <nav class="top__nav">
+    <a href="index.html">Playbook</a>
+    <a href="studio.html">Studio Brand</a>
+    <a href="framework.html">Framework</a>
+    <a href="figma.html" class="is-active">Figma</a>
+    <a href="compliance.html">Compliance</a>
+  </nav>
+  <div class="top__ctl">
+    <span style="font-family:var(--font-mono);font-size:var(--text-xs);font-weight:700;color:var(--accent-text);background:var(--accent-soft);padding:3px 9px;border-radius:var(--radius-pill)">v3.0</span>
+    <div class="seg" role="tablist" aria-label="Color mode">
+      <button id="mLight" aria-selected="true" onclick="setMode('light')">☀︎ Light</button>
+      <button id="mDark" aria-selected="false" onclick="setMode('dark')">☾ Dark</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero hero--cosmic">
+  <div class="doc hero__in">
+    <div class="hero__mark"><img src="assets/3S_logo.png" alt="3S monogram"></div>
+    <h1>One system. Two channels.</h1>
+    <p>The 3S Design System now lives in <strong>two synced channels of one source of truth</strong>:
+      the <strong>code</strong> channel you already know (<code>tokens.css</code> / <code>components.css</code> + this site),
+      and a native <strong>Figma</strong> channel — the same v3.0 tokens, brands and components rebuilt as Figma
+      variables, components and a published library. Same truth, two surfaces, fluid handoff between them.</p>
+    <div class="row" style="margin-top:var(--space-5)">
+      <span class="badge">Versioned together · v3.0</span>
+      <span class="badge">design ⇄ code</span>
+      <span class="badge">6 brands × Light/Dark</span>
+      <span class="badge">Built via <code>use_figma</code></span>
+    </div>
+  </div>
+</section>
+
+<main class="doc">
+
+  <!-- TWO CHANNELS -->
+  <section class="sec">
+    <div class="eyebrow">The model</div>
+    <h2>One source of truth, two synced channels</h2>
+    <p class="lead">Neither channel is a copy of the other — they're two renderings of the
+      <em>same</em> semantic tokens, brand worlds and components. Change one, mirror to the other; the
+      version (v3.0) moves as one.</p>
+    <div class="chan">
+      <div class="chan__node">
+        <h4>Code channel <span class="badge badge--accent">primary</span></h4>
+        <p><code>tokens.css</code> · <code>brands.css</code> · <code>components.css</code> + the live DS
+          site. Layers 0–3, the <code>data-brand</code>/<code>data-mode</code> contract, the compliance gate.</p>
+      </div>
+      <div class="chan__sync"><span class="ar">⇄</span><small>in lockstep<br>v3.0</small></div>
+      <div class="chan__node">
+        <h4>Figma channel</h4>
+        <p>Native Figma <strong>variables</strong> (semantic tokens), <strong>components</strong> with
+          variants + auto-layout, and a published <strong>library</strong>. Built by the
+          <code>figma/scripts</code> via the <code>use_figma</code> MCP tool.</p>
+      </div>
+    </div>
+    <p class="cap" style="margin-top:var(--space-5)">Why it matters: design in Figma straight onto the
+      real tokens, then pull <code class="k">get_design_context</code> in Dev Mode for code that maps to the
+      same <code>var(--accent)</code> / <code>.btn</code>. No translation layer, wider design + handoff options.</p>
+  </section>
+
+  <!-- WHAT GETS BUILT -->
+  <section class="sec">
+    <div class="eyebrow">What the Figma channel contains</div>
+    <h2>The same 3SDS, rebuilt natively</h2>
+    <p class="lead">Four build scripts recreate v3.0 in Figma, resolving the CSS
+      <code>color-mix()</code>/<code>calc()</code> math to concrete Figma values so the worlds match.</p>
+    <div class="grid grid--3">
+      <a class="deliv" href="https://github.com/3ShamrocksStudio/3s-design-system/blob/main/figma/scripts/01-variables.js">
+        <div class="deliv__no">01 · Variables</div>
+        <h3>Semantic token variables</h3>
+        <p>Two collections — <code>3SDS / Primitives</code> (type, spacing, weights) and <code>3SDS / Theme</code>
+          (every semantic color role + brand ramp + radii) across <strong>6 brands × Light/Dark = 12 modes</strong>.
+          Switch a frame's mode to re-skin the whole UI.</p>
+        <span class="deliv__go">View the build script →</span>
+      </a>
+      <a class="deliv" href="https://github.com/3ShamrocksStudio/3s-design-system/blob/main/figma/scripts/03-components.js">
+        <div class="deliv__no">02 · Components</div>
+        <h3>Component library</h3>
+        <p>Button, Badge, Field, Select, Card, Switch, Checkbox, Avatar, Toast — variant sets with
+          auto-layout, every fill/stroke/radius/padding <strong>bound to the Theme variables</strong>.
+          Plus the 1.250 type scale as text styles.</p>
+        <span class="deliv__go">View the build script →</span>
+      </a>
+      <a class="deliv" href="https://github.com/3ShamrocksStudio/3s-design-system/blob/main/figma/scripts/00-RUN-ORDER.md">
+        <div class="deliv__no">03 · Library</div>
+        <h3>Starter library + run order</h3>
+        <p>A Cover + live Tokens specimen, then publish as a Figma Library products subscribe to.
+          The run-order doc explains each payload and how to pass it to <code>use_figma</code>.</p>
+        <span class="deliv__go">Open the run order →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONNECT -->
+  <section class="sec">
+    <div class="eyebrow">Dave's one step</div>
+    <h2>Connect Figma's MCP server</h2>
+    <p class="lead">Everything above is build-side and prepared. The only thing left is connecting
+      Figma — then the agent runs the scripts and the channel is live.</p>
+    <div class="grid grid--2" style="gap:var(--space-6)">
+      <div>
+        <div class="stepnum"><b>1</b><div><h4>Seat</h4><p>A <strong>Full seat</strong> on a paid plan (Pro+)
+          to write to a shareable library. <em>Dev seat = your drafts only; free Starter = remote server only.</em>
+          The agentic write feature is <strong>free during beta</strong> today.</p></div></div>
+        <div class="stepnum"><b>2</b><div><h4>Enable</h4><p>Easiest: the remote endpoint
+          <code class="k">https://mcp.figma.com/mcp</code> (nothing to toggle). Or desktop: Figma →
+          <strong>Dev Mode (Shift&nbsp;D)</strong> → <strong>Enable desktop MCP server</strong>.</p></div></div>
+        <div class="stepnum"><b>3</b><div><h4>Connect</h4><p><code class="k">claude mcp add --transport http figma https://mcp.figma.com/mcp</code>,
+          then <code class="k">/mcp</code> to confirm <code>use_figma</code> is listed.</p></div></div>
+        <div class="stepnum"><b>4</b><div><h4>Hand off</h4><p>Tell the agent <strong>"Figma MCP is connected."</strong>
+          It opens <strong>3SDS — Library v3.0</strong> and runs scripts 01→04.</p></div></div>
+      </div>
+      <div class="card" style="align-self:start">
+        <div class="card__title">Cost &amp; seat — stated plainly</div>
+        <p class="card__body" style="margin-bottom:var(--space-3)">Verified against Figma's 2026 docs:</p>
+        <ul style="margin:0;padding-left:1.1em;font-size:var(--text-sm);color:var(--text-secondary);line-height:1.7">
+          <li><strong>Remote server</strong> — all seats/plans, <strong>free</strong>.</li>
+          <li><strong>Desktop server</strong> — needs a <strong>Dev/Full seat</strong> on a paid plan.</li>
+          <li><strong>Writing</strong> (what <code>use_figma</code> does) — a <strong>Full seat</strong> for
+            real/shared files; <strong>free during beta</strong>, may become usage-based later.</li>
+        </ul>
+        <p class="card__body" style="margin-top:var(--space-4)">Full detail, official doc links &amp; the
+          fallback path:
+          <a href="https://github.com/3ShamrocksStudio/3s-design-system/blob/main/figma/FIGMA-SETUP.md">figma/FIGMA-SETUP.md →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCTRINE -->
+  <section class="sec">
+    <div class="eyebrow">Working across channels</div>
+    <h2>Spectacular · Superb · Streamline — in Figma too</h2>
+    <div class="layers">
+      <div class="layer layer--brand"><div class="layer__no">S1<b>Spectacular</b></div><div class="layer__txt">
+        <strong>Every product is one Theme mode, not a re-draw.</strong> Build a screen once with library
+        components, switch the frame's Theme mode (3S · Shomer · Milo · Trashure · J8nix · Fairent ×
+        Light/Dark) and it fully re-skins. If it only looks right in one brand, a binding leaked to a primitive.</div></div>
+      <div class="layer"><div class="layer__no">S2<b>Superb</b></div><div class="layer__txt">
+        <strong>Bind to semantics, never primitives</strong> — same rule as the CSS. Detach is a smell (the
+        component is missing a variant — add it to the library). Scales only: spacing, radius, type styles.
+        AA is a gate, carried from <code>COMPLIANCE.md</code>.</div></div>
+      <div class="layer"><div class="layer__no">S3<b>Streamline</b></div><div class="layer__txt">
+        <strong>One library → all product files subscribe.</strong> A new brand (e.g. TALIAZ) = one block in
+        the <code>BRANDS</code> map → re-run → publish. Dev handoff returns the real 3SDS snippet via Dev Mode +
+        Code Connect. One source, one hop to code.</div></div>
+    </div>
+    <a class="btn btn--accent-fill" href="https://github.com/3ShamrocksStudio/3s-design-system/blob/main/figma/FIGMA-WORKFLOW.md" style="margin-top:var(--space-6)">Read the full Figma workflow →</a>
+  </section>
+
+  <footer class="foot">
+    3Shamrocks Studio — Design System · Figma channel · v3.0<br>
+    © 2026 3Shamrocks Studio. All rights reserved.
+  </footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -9,6 +9,7 @@ accessibility standard underneath.
 - **Live style guide:** <https://3shamrocksstudio.github.io/3s-design-system/> · returns `200` ✓
 - **Repo:** `github.com/3ShamrocksStudio/3s-design-system`
 - **Companion docs:** [BRAND_BOOK.md](BRAND_BOOK.md) (brand & voice) · [GROK-PIPELINE.md](GROK-PIPELINE.md) (asset generation)
+- **Figma channel (v3.0):** [figma/](figma/) — the *same* tokens, brands & components rebuilt as native Figma variables, components & a published library (built via the `use_figma` MCP tool). See [figma/README.md](figma/README.md) · [figma/FIGMA-SETUP.md](figma/FIGMA-SETUP.md) · live [Figma page](https://3shamrocksstudio.github.io/3s-design-system/figma.html)
 - **Enforcement set (v3.0):** [RULES.md](RULES.md) (hard rules) · [COMPLIANCE.md](COMPLIANCE.md) (the gate) · [INTEGRATION.md](INTEGRATION.md) (adopt it) · [`tools/ds-audit.py`](tools/ds-audit.py) (auditor) · [compliance.html](https://3shamrocksstudio.github.io/3s-design-system/compliance.html) (live) · [SHOMER-AUDIT.md](SHOMER-AUDIT.md) · [CHANGELOG.md](CHANGELOG.md)
 - **Version:** 3.0 · LOCKED CANONICAL · © 2026 3Shamrocks Studio. All rights reserved.
 
@@ -19,6 +20,24 @@ accessibility standard underneath.
 > still themes the system into its own world. The system keeps **growing from shipped
 > products** (Ezra, the next template), but additions are now tracked in
 > [CHANGELOG.md](CHANGELOG.md), not improvised.
+
+---
+
+## 0. Two channels, one source of truth
+
+The 3SDS is one system rendered in **two synced channels**, versioned together (v3.0):
+
+| Channel | Where | Holds |
+|---------|-------|-------|
+| **Code** (primary) | `tokens.css` · `brands.css` · `components.css` + the live DS site | Layers 0–3, the `data-brand`/`data-mode` contract, the compliance gate |
+| **Figma** | [`figma/`](figma/) → `figma/scripts/*.js` build the variables/components/library | the *same* semantic tokens, six brand worlds & components, native in Figma |
+
+Neither is a copy — both render the **same** semantic tokens, so design↔code handoff is fluid in
+both directions. The Figma channel is built by handing `figma/scripts/01–04.js` to Figma's
+`use_figma` Plugin-API tool; it resolves the CSS `color-mix()`/`calc()` math to concrete Figma
+values so the worlds match. **Keep them in lockstep:** when the CSS changes, re-run the Figma
+scripts; when Figma changes first, port the values back to the CSS. Full guide:
+[figma/FIGMA-WORKFLOW.md](figma/FIGMA-WORKFLOW.md).
 
 ---
 
@@ -195,8 +214,14 @@ Design-System/
 ├── index.html        Playbook (the live style guide home)
 ├── studio.html       3S Studio brand kit
 ├── framework.html    the method + live brand playground
+├── figma.html        Figma channel page (the two-channel model, setup, scripts)
 ├── app.js            playbook behaviour (mode toggle, brand switch, ramps)
 ├── assets/           real logo files (3S_logo, 3shamrocks, 3shamrocks_black)
+├── figma/            ← FIGMA CHANNEL (same v3.0, native in Figma)
+│   ├── README.md         channel overview + connect steps
+│   ├── FIGMA-SETUP.md    connect Figma's MCP (seat/cost answer, official links)
+│   ├── FIGMA-WORKFLOW.md working across both channels (design ⇄ code)
+│   └── scripts/          00-RUN-ORDER.md + 01-variables · 02-type-styles · 03-components · 04-starter-library (use_figma payloads)
 ├── tools/
 │   └── grok-asset.py reusable Grok asset generator (see GROK-PIPELINE.md)
 ├── DESIGN-SYSTEM.md  ← this file

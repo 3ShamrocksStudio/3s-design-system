@@ -30,6 +30,13 @@ So this repo is two things:
    documented process for spinning up a new product brand and generating its UI
    and site from it.
 
+…and it now lives in **two synced channels** of the same source of truth: the
+**code** channel (`tokens.css` / `components.css` + the live site) and the
+**Figma** channel ([`figma/`](figma/) → native variables, components & a library,
+built via the `use_figma` MCP). Same v3.0 tokens, brands and components in both —
+design ⇄ code handoff is fluid either direction. See [`figma/README.md`](figma/README.md)
+and the live [Figma page](https://3shamrocksstudio.github.io/3s-design-system/figma.html).
+
 There is **no studio-wide palette imposed on products.** The only things shared
 across all products are: the token *architecture*, the component *patterns*, the
 *accessibility* baseline, and the *logo + legal* rules.

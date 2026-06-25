@@ -8,6 +8,29 @@ every product to update). The tokens contract is **locked**; changes go here.
 
 ---
 
+## 3.0.1 — 2026-06-25 · "Figma channel"
+
+The 3SDS becomes a **multi-channel** source of truth. No token values changed — this is purely
+additive: a second, synced channel of the *same* v3.0 system.
+
+**Added**
+- **[`figma/`](figma/) — the Figma channel.** `use_figma` (Figma Dev Mode MCP) build scripts that
+  recreate v3.0 natively in Figma: `01-variables.js` (the semantic-token **variables** — two
+  collections, 6 brands × Light/Dark = 12 modes, CSS `color-mix()`/`calc()` resolved to concrete
+  values), `02-type-styles.js`, `03-components.js` (Button/Badge/Field/Select/Card/Switch/Checkbox/
+  Avatar/Toast, bound to the variables), `04-starter-library.js`, and `00-RUN-ORDER.md`.
+- **[`figma/FIGMA-SETUP.md`](figma/FIGMA-SETUP.md)** — connect steps + the seat/cost answer
+  (Full seat to write shared files; write feature free during beta) with official Figma doc links.
+- **[`figma/FIGMA-WORKFLOW.md`](figma/FIGMA-WORKFLOW.md)** — design ⇄ code doctrine across both channels.
+- **`figma.html`** — first-class site page documenting the two-channel model (added to the top nav).
+- DESIGN-SYSTEM.md §0 "Two channels, one source of truth"; lockstep rule (CSS change → re-run
+  scripts; Figma-first change → port back to CSS).
+
+> Code and Figma are now **two renderings of one truth**, versioned together. Status: build-side
+> ready; connecting the Figma MCP is the remaining (manual) access step.
+
+---
+
 ## 3.0.0 — 2026-06-24 · "Strict & Enforced"
 
 The release that makes the system a **provably-inherited source of truth**.
