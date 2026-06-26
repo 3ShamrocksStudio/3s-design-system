@@ -8,6 +8,24 @@ every product to update). The tokens contract is **locked**; changes go here.
 
 ---
 
+## 3.1.0 — 2026-06-26 · "Chore Royale brand"
+
+Additive: a new product world joins the framework. No Layer-0/2 token values changed.
+
+**Added**
+- **`[data-brand="choreroyale"]`** in [`brands.css`](brands.css) — **Chore Royale™**, the family
+  chore game show. Hero hue **royale violet** (`--brand-500:#7a30dc`), signature **game-show gold**
+  (`--signature-500:#f59e0b`), **Fredoka** display + **Nunito** body, `--radius-unit:16px` (round),
+  `--dur-scale:1.1` (bouncy), violet-tinted neutrals, dark-mode tint override.
+- AA **measured** on the new ramp: white-on-accent **7.99** (light, brand-600) / **4.84** (dark,
+  brand-400); accent-text **9.26**; gold is a fill/glyph signature only (dark text on gold **9.37**),
+  never text-on-light. Status hues kept at the shared AA-safe baseline (gold ≠ a state colour).
+- First product to ship the framework as a **single-file PWA**: the three layers are inlined as
+  distinct labelled `<style>` sections per [INTEGRATION.md](INTEGRATION.md), `data-brand` +
+  `data-mode` on the root, light **and** dark. Scored with [`tools/ds-audit.py`](tools/ds-audit.py).
+
+---
+
 ## 3.0.1 — 2026-06-25 · "Figma channel"
 
 The 3SDS becomes a **multi-channel** source of truth. No token values changed — this is purely

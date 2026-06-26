@@ -164,3 +164,34 @@
 /* In dark mode Fairent lives in a deep-indigo world and promotes green to accent */
 [data-brand="fairent"][data-mode="dark"],
 [data-brand="fairent"] [data-mode="dark"] { --tint:#241a63; --tint-amt:20%; }
+
+/* ============================================================================
+   CHORE ROYALE™  —  the family chore game show
+   World: vibrant royale-violet + game-show gold · round & bouncy · spotlight pop
+   Audience: kids 4–18 + parents. Feeling: a TV game show in your hand — fun,
+   fair, never babyish. Type: Fredoka (rounded, bubbly display) + Nunito (body).
+   AA measured: white on accent 7.99 (light) / 4.84 (dark); accent-text 9.26.
+   ============================================================================ */
+[data-brand="choreroyale"] {
+  --font-display: "Fredoka", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+  --display-weight: 600;
+  --display-tracking: 0;
+
+  /* hero hue: royale violet (the spotlight) */
+  --brand-50:#f6f1ff; --brand-100:#ece0ff; --brand-200:#d8c0ff; --brand-300:#bd95fb;
+  --brand-400:#8a4fe6; --brand-500:#7a30dc; --brand-600:#6a21c4; --brand-700:#561b9e;
+  --brand-800:#431679; --brand-900:#311155; --brand-950:#200b39;
+  /* signature: game-show gold (stars, crown, lights) */
+  --signature-400:#fbbf24; --signature-500:#f59e0b; --signature-600:#d97f08;
+  --brand-gradient: linear-gradient(120deg,#8a4fe6 0%,#7a30dc 45%,#c026d3 115%);
+  --brand-contrast:#ffffff;
+
+  --tint:#3b2d63; --tint-amt:8%;          /* violet-tinted neutrals */
+  --radius-unit:16px;                      /* round, playful (sm 16 · md 24 · lg 37) */
+  --ease-spring: cubic-bezier(.34,1.6,.5,1);
+  --dur-scale:1.1;                         /* a touch bouncy, game-show energy */
+  --shadow-color: 36 20 64;                /* violet-tinted elevation */
+}
+[data-brand="choreroyale"][data-mode="dark"],
+[data-brand="choreroyale"] [data-mode="dark"] { --tint:#2c1e4f; --tint-amt:16%; }
